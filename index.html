@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART — История искусства</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">ART<span>.</span></div>
+    <div class="header-label">ИСТОРИЯ ИСКУССТВА</div>
+</header>
+
+<main id="app">
+
+    <section id="homeScreen" class="screen active">
+        <div class="welcome">
+            <div class="eyebrow">ТВОЙ УЧЕБНЫЙ КУРС</div>
+            <h1>История искусства</h1>
+            <p>302 произведения. Изучай, запоминай, проверяй себя.</p>
+            <button id="startStudy">Начать изучение</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value" id="learnedCount">0</span>
+                <span class="stat-label">Изучено</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="quizCount">0</span>
+                <span class="stat-label">Тестов пройдено</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="bestScore">—</span>
+                <span class="stat-label">Лучший результат</span>
+            </div>
+        </div>
+
+        <div class="section-heading">ОБУЧЕНИЕ</div>
+
+        <div class="menu-card" id="studyButton">
+            <div>
+                <div class="card-title">Изучение произведений</div>
+                <div class="card-description">Карточки, изображения и информация</div>
+            </div>
+            <span class="card-arrow">→</span>
+        </div>
+
+        <div class="menu-card" id="quizButton">
+            <div>
+                <div class="card-title">Проверка знаний</div>
+                <div class="card-description">Вопросы по изученным произведениям</div>
+            </div>
+            <span class="card-arrow">→</span>
+        </div>
+    </section>
+
+    <section id="studyScreen" class="screen">
+        <button class="back-button" data-back>← Главная</button>
+        <div class="screen-heading">
+            <div class="eyebrow">РЕЖИМ ОБУЧЕНИЯ</div>
+            <h1>Произведения</h1>
+        </div>
+
+        <div class="study-counter" id="studyCounter"></div>
+
+        <div class="artwork-card">
+            <div class="artwork-image" id="artworkImage">
+                <span>ИЗОБРАЖЕНИЕ</span>
+            </div>
+            <div class="artwork-info">
+                <div class="artwork-number" id="artworkNumber"></div>
+                <h2 id="artworkTitle"></h2>
+                <p id="artworkAuthor"></p>
+                <div class="artwork-details" id="artworkDetails" hidden></div>
+                <button id="revealButton" class="secondary-button">Показать информацию</button>
+            </div>
+        </div>
+
+        <div class="study-controls">
+            <button id="prevArtwork" class="secondary-button">← Назад</button>
+            <button id="nextArtwork">Далее →</button>
+        </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+        <button class="back-button" data-back>← Главная</button>
+        <div class="screen-heading">
+            <div class="eyebrow">ПРОВЕРКА ЗНАНИЙ</div>
+            <h1>Тест</h1>
+        </div>
+
+        <div class="quiz-progress">
+            <span id="questionCounter"></span>
+            <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="eyebrow">ВОПРОС</div>
+            <h2 id="questionText"></h2>
+            <div id="answerOptions" class="answer-options"></div>
+            <div id="answerFeedback" class="answer-feedback"></div>
+            <button id="nextQuestion" hidden>Следующий вопрос →</button>
+        </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+        <div class="result-card">
+            <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+            <h1>Результат</h1>
+            <div class="result-score" id="resultScore"></div>
+            <p id="resultMessage"></p>
+            <button id="retryQuiz">Пройти ещё раз</button>
+            <button class="secondary-button" data-back>На главную</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>ART · ИСТОРИЯ ИСКУССТВА</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

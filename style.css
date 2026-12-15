@@ -1,0 +1,404 @@
+
+:root {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --surface-hover: #292929;
+    --accent: #8bc34a;
+    --text: #e0e0e0;
+    --text-muted: #999999;
+    --border: #333333;
+    --danger: #e47d7d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 20px;
+    background: var(--accent);
+    color: #121212;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.header {
+    height: 68px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-label,
+.eyebrow,
+.stat-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+main {
+    width: min(900px, 88%);
+    margin: 55px auto 80px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.welcome {
+    padding: 45px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.welcome h1,
+.screen-heading h1,
+.result-card h1 {
+    margin-top: 15px;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.welcome p {
+    margin-top: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.welcome button {
+    margin-top: 28px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stat-value {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 27px;
+}
+
+.section-heading {
+    margin: 45px 0 15px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px;
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu-card:hover {
+    background: var(--surface-hover);
+    border-color: #555;
+}
+
+.card-title {
+    font-size: 16px;
+}
+
+.card-description {
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.card-arrow {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.back-button {
+    padding: 0;
+    margin-bottom: 35px;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.screen-heading {
+    margin-bottom: 25px;
+}
+
+.screen-heading h1 {
+    margin-top: 10px;
+}
+
+.study-counter {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.artwork-card,
+.quiz-card,
+.result-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.artwork-image {
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #181818;
+    border: 1px solid var(--border);
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.artwork-info {
+    padding-top: 24px;
+}
+
+.artwork-number {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.artwork-info h2 {
+    margin-top: 10px;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.artwork-info p,
+.artwork-details {
+    margin-top: 8px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.artwork-details {
+    padding: 15px;
+    margin-top: 20px;
+    background: var(--bg);
+    border-radius: 6px;
+}
+
+.secondary-button {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.artwork-info button {
+    margin-top: 22px;
+}
+
+.study-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.quiz-progress {
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 4px;
+    margin-top: 12px;
+    background: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width .2s;
+}
+
+.quiz-card h2 {
+    margin: 20px 0;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.answer-options {
+    display: grid;
+    gap: 9px;
+}
+
+.answer-option {
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.answer-option:hover {
+    background: var(--surface-hover);
+}
+
+.answer-option.correct {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.answer-option.wrong {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.answer-feedback {
+    min-height: 25px;
+    margin: 17px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.result-card {
+    text-align: center;
+    padding: 55px 25px;
+}
+
+.result-score {
+    margin: 30px 0 12px;
+    color: var(--accent);
+    font-size: 56px;
+}
+
+.result-card p {
+    margin-bottom: 25px;
+    color: var(--text-muted);
+}
+
+.result-card button {
+    margin: 5px;
+}
+
+footer {
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .header {
+        padding: 0 4%;
+    }
+
+    .welcome {
+        padding: 30px 23px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 14px 10px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+        letter-spacing: .5px;
+    }
+
+    .artwork-image {
+        height: 260px;
+    }
+}
+
+.artwork-number .spoiler {
+    display: inline-block;
+    color: transparent;
+    background: #444;
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.artwork-number .spoiler.revealed {
+    color: inherit;
+    background: transparent;
+}
