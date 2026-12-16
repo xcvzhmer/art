@@ -345,21 +345,26 @@ const fieldLabels = {
     title: "TITLE",
     style: "STYLE",
     period: "PERIOD",
-    hint: "HINT"
+    hint: "HINT",
+    country: "COUNTRY"
 };
 
-const fields = artwork.fieldOrder.map(key => [
-    fieldLabels[key],
-    artwork[key]
-]);
+const fields = artwork.fieldOrder
+    .filter(key => key !== "country")
+    .map(key => [fieldLabels[key], artwork[key]]);
 
 const cardFields = $("artworkCardFields");
 cardFields.replaceChildren();
 
-fields
+const visibleFields = fields
     .filter(([label, value]) => value && value.trim() !== "")
-    .slice(0, 3)
-    .forEach(([label, value]) => {
+    .slice(0, 3);
+
+if (visibleFields.length < 3 && artwork.country?.trim()) {
+    visibleFields.push(["COUNTRY", artwork.country]);
+}
+
+visibleFields.forEach(([label, value]) => {
         const fieldLabel = document.createElement("span");
         fieldLabel.className = "artwork-card-label";
         fieldLabel.textContent = label;
