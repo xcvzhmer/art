@@ -148,7 +148,7 @@ function showArtwork() {
         ["TITLE", artwork.title],
         ["STYLE", artwork.style],
         ["PERIOD", artwork.period],
-        ["hint", artwork.hint]
+        ["HINT", artwork.hint]
     ];
 
     const cardFields = $("artworkCardFields");
@@ -287,7 +287,7 @@ function showQuestion() {
         `${(currentQuestionIndex / quizQuestions.length) * 100}%`;
 
     $("questionText").textContent =
-        "Вспомни всё, что знаешь об этом произведении";
+        "Что ты помнишь об этом произведении?";
 
     $("answerFeedback").textContent = "";
     $("nextQuestion").hidden = false;
@@ -297,22 +297,35 @@ function showQuestion() {
             ? "Завершить изучение"
             : "Следующее произведение →";
 
-    // Изображение
+        // Изображение
 
-    let quizImage = $("quizArtworkImage");
+    let quizFrame = $("quizImageFrame");
 
-    if (!quizImage) {
-        quizImage = document.createElement("img");
+    if (!quizFrame) {
+        quizFrame = document.createElement("div");
+        quizFrame.id = "quizImageFrame";
+
+        quizFrame.style.width = "100%";
+        quizFrame.style.height = "320px";
+        quizFrame.style.display = "flex";
+        quizFrame.style.alignItems = "center";
+        quizFrame.style.justifyContent = "center";
+        quizFrame.style.margin = "20px auto";
+
+        const quizImage = document.createElement("img");
         quizImage.id = "quizArtworkImage";
 
-        quizImage.style.display = "block";
+        quizImage.style.width = "auto";
+        quizImage.style.height = "240px";
         quizImage.style.maxWidth = "100%";
-        quizImage.style.maxHeight = "320px";
+        quizImage.style.maxHeight = "100%";
         quizImage.style.objectFit = "contain";
-        quizImage.style.margin = "20px auto";
 
-        $("questionText").before(quizImage);
+        quizFrame.appendChild(quizImage);
+        $("questionText").before(quizFrame);
     }
+
+    const quizImage = $("quizArtworkImage");
 
     quizImage.src = artwork.image;
     quizImage.alt = `Произведение № ${artwork.number}`;
@@ -320,31 +333,39 @@ function showQuestion() {
     // Пузыри с информацией
 
     const fields = [
-        artwork.author,
-        artwork.title,
-        artwork.style,
-        artwork.period,
-        artwork.country,
-        artwork.hint
-    ];
+    ["AUTHOR", artwork.author],
+    ["TITLE", artwork.title],
+    ["STYLE", artwork.style],
+    ["PERIOD", artwork.period],
+    ["COUNTRY", artwork.country],
+    ["HINT", artwork.hint]
+];
 
     const container = $("answerOptions");
     container.replaceChildren();
 
     fields
-        .filter(value => value.trim() !== "")
-        .forEach(value => {
-            const bubble = document.createElement("button");
+    .filter(([label, value]) => value && value.trim() !== "")
+    .forEach(([label, value]) => {
+        const bubble = document.createElement("button");
+        bubble.className = "answer-option spoiler-bubble";
 
-            bubble.className = "answer-option spoiler-bubble";
-            bubble.textContent = value;
+        const fieldLabel = document.createElement("span");
+        fieldLabel.className = "artwork-card-label";
+        fieldLabel.textContent = label;
 
-            bubble.addEventListener("click", () => {
-                bubble.classList.toggle("revealed");
-            });
+        const content = document.createElement("span");
+        content.className = "spoiler-content";
+        content.textContent = value;
 
-            container.appendChild(bubble);
+        bubble.append(fieldLabel, content);
+
+        bubble.addEventListener("click", () => {
+            bubble.classList.toggle("revealed");
         });
+
+        container.appendChild(bubble);
+    });
 }
 
 function nextQuestion() {
