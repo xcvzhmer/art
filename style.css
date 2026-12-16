@@ -241,6 +241,10 @@ main {
     transform: rotateY(180deg);
 }
 
+.artwork-flip.changing-artwork .artwork-card-inner {
+    transition: none;
+}
+
 .artwork-face {
     position: absolute;
     inset: 0;

@@ -232,14 +232,16 @@ currentArtworkIndex = 0;
 function showArtwork() {
     const artwork = studyOrder[currentArtworkIndex];
 
+    const flip = $("artworkFlip");
+    flip.classList.add("changing-artwork");
+    flip.classList.remove("flipped");
+    void flip.offsetWidth;
+
     $("studyCounter").textContent =
         `${currentArtworkIndex + 1} / ${artworks.length}`;
 
     $("studyProgressBar").style.width =
     `${((currentArtworkIndex + 1) / studyOrder.length) * 100}%`;
-
-    // Сброс переворота карточки
-    $("artworkFlip").classList.remove("flipped");
 
     // Оборотная сторона: максимум 3 заполненных поля
 const fieldLabels = {
@@ -297,6 +299,7 @@ fields
         } else {
         imageContainer.textContent = "Изображение отсутствует";
     }
+        flip.classList.remove("changing-artwork");
     saveProgress();
 }
 
