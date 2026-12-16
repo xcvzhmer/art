@@ -68,8 +68,8 @@ async function loadArtworks() {
     style: String(item.style || ""),
     period: String(item.period || ""),
     country: String(item.country || ""),
-    trivia: String(item.trivia ?? ""),
-    hasTrivia: Object.prototype.hasOwnProperty.call(item, "trivia")
+    hint: String(item.hint ?? ""),
+    hashint: Object.prototype.hasOwnProperty.call(item, "hint")
 }));
 
         const description = document.querySelector(".welcome p");
@@ -148,7 +148,7 @@ function showArtwork() {
         ["TITLE", artwork.title],
         ["STYLE", artwork.style],
         ["PERIOD", artwork.period],
-        ["TRIVIA", artwork.trivia]
+        ["hint", artwork.hint]
     ];
 
     const cardFields = $("artworkCardFields");
@@ -261,11 +261,11 @@ function shuffle(array) {
 
 function startQuiz() {
     quizQuestions = shuffle(
-        artworks.filter(artwork => artwork.hasTrivia)
+        artworks.filter(artwork => artwork.hashint)
     );
 
     if (quizQuestions.length === 0) {
-        console.warn("Нет произведений с полем trivia");
+        console.warn("Нет произведений с полем hint");
         return;
     }
 
@@ -325,7 +325,7 @@ function showQuestion() {
         artwork.style,
         artwork.period,
         artwork.country,
-        artwork.trivia
+        artwork.hint
     ];
 
     const container = $("answerOptions");

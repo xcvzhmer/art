@@ -35,6 +35,12 @@ button {
     transition: .2s;
 }
 
+button,
+button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 button:hover {
     filter: brightness(1.1);
 }
