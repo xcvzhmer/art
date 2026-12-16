@@ -639,22 +639,24 @@ footer {
 
     /* ПУЗЫРЬКИ В РЕЖИМЕ «ПРОВЕРЬ СЕБЯ» */
 
-    .answer-options {
+    #answerOptions {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(38px, auto);
     height: 270px;
-    grid-auto-rows: minmax(38px, 1fr);
     gap: 7px;
-    justify-content: stretch;
+    align-content: space-evenly;
+    align-items: stretch;
 }
 
-    .spoiler-bubble {
-        width: 100%;
-        min-height: 38px;
-        padding: 8px 12px;
-        align-self: stretch;
-        font-size: 12px;
-        line-height: 1.3;
-    }
+.spoiler-bubble {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    align-self: stretch;
+    font-size: 12px;
+    line-height: 1.3;
+}
 
     /* УМЕЩАЕМ ТЕСТ НА ЭКРАНЕ */
 
