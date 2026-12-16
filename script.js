@@ -196,6 +196,8 @@ async function loadArtworks() {
     }
 }
 
+const EXAM_DATETIME = "2026-12-23T09:00:00+03:00";
+const EXAM_HOURS_THRESHOLD = 48;
 
 // ==========================
 // СТАТИСТИКА
@@ -255,7 +257,7 @@ function markArtworkLearnedToday(artworkNumber) {
 
 function getDaysUntilExam() {
     const today = getMoscowDate();
-    const examDate = "2026-12-23";
+    const examDate = EXAM_DATETIME.slice(0, 10);
 
     const todayUTC = Date.parse(`${today}T00:00:00Z`);
     const examUTC = Date.parse(`${examDate}T00:00:00Z`);
@@ -266,6 +268,32 @@ function getDaysUntilExam() {
     );
 }
 
+
+function updateExamCountdown() {
+    const countdown = $("examCountdown");
+    const label = $("examCountdownLabel");
+
+    const remaining = new Date(EXAM_DATETIME).getTime() - Date.now();
+
+    countdown.classList.remove("exam-finished");
+    if (remaining <= 0) {
+        countdown.textContent = "!!!";
+    countdown.classList.add("exam-finished");
+        label.textContent = "Экзамен позади!";
+        return;
+    }
+
+    const hoursRemaining = remaining / 3600000;
+
+    if (hoursRemaining <= EXAM_HOURS_THRESHOLD) {
+        countdown.textContent = Math.ceil(hoursRemaining);
+        label.textContent = "Часов до экзамена";
+    } else {
+        countdown.textContent = getDaysUntilExam();
+        label.textContent = "Дней до экзамена";
+    }
+}
+
 // ==========================
 // СТАТИСТИКА
 // ==========================
@@ -273,11 +301,12 @@ function getDaysUntilExam() {
 function updateStats() {
     $("learnedCount").textContent = learnedArtworks.length;
 
-    $("examCountdown").textContent = getDaysUntilExam();
+    updateExamCountdown();
 
     $("todayLearnedCount").textContent =
         getTodayLearnedData().artworks.length;
 }
+setInterval(updateExamCountdown, 60 * 1000);
 
 // ==========================
 // 1 РЕЖИМ. Карточки

@@ -140,6 +140,12 @@ main {
     font-size: 27px;
 }
 
+.stat-value.exam-finished {
+    font-size: 27px;
+    line-height: 1;
+    height: 32px;
+}
+
 .section-heading {
     margin: 20px 0 15px;
     color: var(--text-muted);
@@ -501,6 +507,11 @@ footer {
 
     .stat-value {
         font-size: 22px;
+    }
+
+    .stat-value.exam-finished {
+        font-size: 22px;
+        height: 26px;
     }
 
     .stat-label {
