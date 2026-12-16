@@ -168,7 +168,10 @@ async function loadArtworks() {
     period: String(item.period || ""),
     country: String(item.country || ""),
     hint: String(item.hint ?? ""),
-    hashint: Object.prototype.hasOwnProperty.call(item, "hint")
+    hashint: Object.prototype.hasOwnProperty.call(item, "hint"),
+    fieldOrder: Object.keys(item).filter(key =>
+        ["author", "title", "style", "period", "hint"].includes(key)
+    )
 }));
 
                 if (!restoreProgress()) {
@@ -239,31 +242,36 @@ function showArtwork() {
     $("artworkFlip").classList.remove("flipped");
 
     // Оборотная сторона: максимум 3 заполненных поля
-    const fields = [
-        ["AUTHOR", artwork.author],
-        ["TITLE", artwork.title],
-        ["STYLE", artwork.style],
-        ["PERIOD", artwork.period],
-        ["HINT", artwork.hint]
-    ];
+const fieldLabels = {
+    author: "AUTHOR",
+    title: "TITLE",
+    style: "STYLE",
+    period: "PERIOD",
+    hint: "HINT"
+};
 
-    const cardFields = $("artworkCardFields");
-    cardFields.replaceChildren();
+const fields = artwork.fieldOrder.map(key => [
+    fieldLabels[key],
+    artwork[key]
+]);
 
-    fields
-        .filter(([label, value]) => value && value.trim() !== "")
-        .slice(0, 3)
-        .forEach(([label, value]) => {
-            const fieldLabel = document.createElement("span");
-            fieldLabel.className = "artwork-card-label";
-            fieldLabel.textContent = label;
+const cardFields = $("artworkCardFields");
+cardFields.replaceChildren();
 
-            const bubble = document.createElement("span");
-            bubble.className = "artwork-card-bubble";
-            bubble.textContent = value;
+fields
+    .filter(([label, value]) => value && value.trim() !== "")
+    .slice(0, 3)
+    .forEach(([label, value]) => {
+        const fieldLabel = document.createElement("span");
+        fieldLabel.className = "artwork-card-label";
+        fieldLabel.textContent = label;
 
-            cardFields.append(fieldLabel, bubble);
-        });
+        const bubble = document.createElement("span");
+        bubble.className = "artwork-card-bubble";
+        bubble.textContent = value;
+
+        cardFields.append(fieldLabel, bubble);
+    });
 
     // Лицевая сторона
     const imageContainer = $("artworkImage");
