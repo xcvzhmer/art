@@ -638,12 +638,12 @@ footer {
 }
 
     /* ПУЗЫРЬКИ В РЕЖИМЕ «ПРОВЕРЬ СЕБЯ» */
-
-    #answerOptions {
+#answerOptions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(38px, auto);
-    height: 270px;
+    min-height: 270px;
+    height: auto;
     gap: 7px;
     align-content: space-evenly;
     align-items: stretch;
@@ -669,7 +669,7 @@ footer {
 }
 
 .spoiler-bubble .spoiler-content {
-    flex: 1;
+    flex: 0 1 auto;
     display: flex;
     align-items: center;
     justify-content: center;
