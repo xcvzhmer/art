@@ -139,31 +139,19 @@ function showArtwork() {
     $("studyCounter").textContent =
         `${currentArtworkIndex + 1} / ${artworks.length}`;
 
-    const numberElement = $("artworkNumber");
+    // Сброс переворота карточки
 
-numberElement.replaceChildren();
-numberElement.append("ПРОИЗВЕДЕНИЕ № ");
+$("artworkFlip").classList.remove("flipped");
 
-const spoiler = document.createElement("span");
-spoiler.className = "spoiler";
-spoiler.textContent = artwork.number;
-spoiler.title = "Нажми, чтобы раскрыть";
+// Оборотная сторона
 
-spoiler.onclick = () => {
-    spoiler.classList.toggle("revealed");
-};
+$("artworkCardAuthor").textContent =
+    artwork.author || "—";
 
-numberElement.appendChild(spoiler);
+$("artworkCardTitle").textContent =
+    artwork.title || "—";
 
-    $("artworkTitle").textContent =
-        "Попробуй вспомнить";
-
-    $("artworkAuthor").textContent = "";
-
-    $("artworkDetails").textContent = artwork.info;
-    $("artworkDetails").hidden = true;
-
-    $("revealButton").textContent = "Показать информацию";
+    // Лицевая сторона
 
     const imageContainer = $("artworkImage");
     imageContainer.replaceChildren();
@@ -172,7 +160,8 @@ numberElement.appendChild(spoiler);
         const image = document.createElement("img");
 
         image.src = artwork.image;
-        image.alt = `Произведение № ${artwork.number}`;
+        image.alt = artwork.title || `Произведение № ${artwork.number}`;
+
         image.style.maxWidth = "100%";
         image.style.maxHeight = "70vh";
         image.style.objectFit = "contain";
@@ -393,8 +382,6 @@ $("studyButton").addEventListener("click", startStudy);
 
 $("quizButton").addEventListener("click", startQuiz);
 
-$("revealButton").addEventListener("click", revealArtwork);
-
 $("nextArtwork").addEventListener("click", nextArtwork);
 $("prevArtwork").addEventListener("click", prevArtwork);
 
@@ -409,6 +396,9 @@ document.querySelectorAll("[data-back]").forEach(button => {
     });
 });
 
+$("artworkFlip").addEventListener("click", () => {
+    $("artworkFlip").classList.toggle("flipped");
+});
 
 // ==========================
 // ЗАПУСК

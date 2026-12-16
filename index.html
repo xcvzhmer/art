@@ -68,17 +68,32 @@
         <div class="study-counter" id="studyCounter"></div>
 
         <div class="artwork-card">
-            <div class="artwork-image" id="artworkImage">
-                <span>ИЗОБРАЖЕНИЕ</span>
-            </div>
-            <div class="artwork-info">
-                <div class="artwork-number" id="artworkNumber"></div>
-                <h2 id="artworkTitle"></h2>
-                <p id="artworkAuthor"></p>
-                <div class="artwork-details" id="artworkDetails" hidden></div>
-                <button id="revealButton" class="secondary-button">Показать информацию</button>
-            </div>
-        </div>
+    <button id="artworkFlip" class="artwork-flip" type="button">
+
+        <span class="artwork-card-inner">
+
+            <!-- ЛИЦЕВАЯ СТОРОНА -->
+            <span class="artwork-face artwork-front">
+                <span class="artwork-image" id="artworkImage">
+                    <span>ИЗОБРАЖЕНИЕ</span>
+                </span>
+            </span>
+
+            <!-- ОБОРОТНАЯ СТОРОНА -->
+            <span class="artwork-face artwork-back">
+
+                <span class="artwork-back-content">
+
+                    <span class="artwork-card-label">AUTHOR</span>
+                    <span class="artwork-card-bubble" id="artworkCardAuthor"></span>
+
+                    <span class="artwork-card-label">TITLE</span>
+                    <span class="artwork-card-bubble" id="artworkCardTitle"></span>
+                </span>
+            </span>
+        </span>
+    </button>
+</div>
 
         <div class="study-controls">
             <button id="prevArtwork" class="secondary-button">← Назад</button>
