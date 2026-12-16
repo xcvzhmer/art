@@ -116,6 +116,10 @@ let quizHistory = JSON.parse(
     localStorage.getItem("artQuizHistory") || "[]"
 );
 
+let todayLearned = JSON.parse(
+    localStorage.getItem("artTodayLearned") || '{"date":"","artworks":[]}'
+);
+
 
 // ==========================
 // ЭКРАНЫ
@@ -197,22 +201,82 @@ async function loadArtworks() {
 // СТАТИСТИКА
 // ==========================
 
-function updateStats() {
-    $("learnedCount").textContent = learnedArtworks.length;
-    $("quizCount").textContent = quizHistory.length;
+function getMoscowDate() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Moscow",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
 
-    if (quizHistory.length === 0) {
-        $("bestScore").textContent = "—";
-        return;
+    const values = Object.fromEntries(
+        parts.map(part => [part.type, part.value])
+    );
+
+    return `${values.year}-${values.month}-${values.day}`;
+}
+
+function getTodayLearnedData() {
+    const today = getMoscowDate();
+
+    if (
+        todayLearned.date !== today ||
+        !Array.isArray(todayLearned.artworks)
+    ) {
+        todayLearned = {
+            date: today,
+            artworks: []
+        };
+
+        localStorage.setItem(
+            "artTodayLearned",
+            JSON.stringify(todayLearned)
+        );
     }
 
-    const scores = quizHistory
-    .map(item => Number(item.score))
-    .filter(score => Number.isFinite(score) && score >= 0 && score <= 100);
+    return todayLearned;
+}
 
-const best = scores.length ? Math.max(...scores) : null;
+function markArtworkLearnedToday(artworkNumber) {
+    const data = getTodayLearnedData();
+    const number = String(artworkNumber);
 
-$("bestScore").textContent = best === null ? "—" : `${best}%`;
+    if (!data.artworks.includes(number)) {
+        data.artworks.push(number);
+
+        localStorage.setItem(
+            "artTodayLearned",
+            JSON.stringify(data)
+        );
+
+        updateStats();
+    }
+}
+
+function getDaysUntilExam() {
+    const today = getMoscowDate();
+    const examDate = "2026-12-23";
+
+    const todayUTC = Date.parse(`${today}T00:00:00Z`);
+    const examUTC = Date.parse(`${examDate}T00:00:00Z`);
+
+    return Math.max(
+        0,
+        Math.ceil((examUTC - todayUTC) / 86400000)
+    );
+}
+
+// ==========================
+// СТАТИСТИКА
+// ==========================
+
+function updateStats() {
+    $("learnedCount").textContent = learnedArtworks.length;
+
+    $("examCountdown").textContent = getDaysUntilExam();
+
+    $("todayLearnedCount").textContent =
+        getTodayLearnedData().artworks.length;
 }
 
 // ==========================
