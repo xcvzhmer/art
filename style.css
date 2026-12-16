@@ -598,6 +598,116 @@ footer {
     visibility: hidden;
 }
 
+/* ==========================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+   Только экраны до 600px
+========================== */
+
+@media (max-width: 600px) {
+
+    /* КАРТОЧКИ */
+
+    .artwork-card {
+        width: min(100%, 260px);
+    }
+
+    .artwork-image {
+        height: 100%;
+    }
+
+    .artwork-back {
+        padding: 12px;
+    }
+
+    .artwork-back-content {
+        gap: 6px;
+    }
+
+    .artwork-card-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .artwork-card-bubble {
+        min-height: 36px;
+        padding: 7px 9px;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    /* ПУЗЫРЬКИ В РЕЖИМЕ «ПРОВЕРЬ СЕБЯ» */
+
+    .answer-options {
+        height: auto;
+        gap: 7px;
+        justify-content: flex-start;
+    }
+
+    .spoiler-bubble {
+        width: 100%;
+        min-height: 38px;
+        padding: 8px 12px;
+        align-self: stretch;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    /* УМЕЩАЕМ ТЕСТ НА ЭКРАНЕ */
+
+    main {
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+
+    .mode-back-button {
+        margin-bottom: 12px;
+    }
+
+    .screen-heading {
+        margin-bottom: 12px;
+    }
+
+    .screen-heading h1 {
+        margin-top: 7px;
+        font-size: 23px;
+    }
+
+    .quiz-progress {
+        margin-bottom: 12px;
+    }
+
+    .progress-track {
+        margin-top: 7px;
+    }
+
+    .quiz-card {
+        padding: 14px;
+    }
+
+    .quiz-card h2 {
+        margin: 8px 0 12px;
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .answer-feedback {
+        min-height: 15px;
+        margin: 8px 0;
+        font-size: 12px;
+    }
+
+    .quiz-controls {
+        margin-top: 8px;
+        gap: 7px;
+    }
+
+    .quiz-controls button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+}
+
 .mode-back-button {
     display: block;
     margin-bottom: 25px;
