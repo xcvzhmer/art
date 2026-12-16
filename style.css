@@ -640,10 +640,12 @@ footer {
     /* ПУЗЫРЬКИ В РЕЖИМЕ «ПРОВЕРЬ СЕБЯ» */
 
     .answer-options {
-        height: auto;
-        gap: 7px;
-        justify-content: flex-start;
-    }
+    display: grid;
+    height: 270px;
+    grid-auto-rows: minmax(38px, 1fr);
+    gap: 7px;
+    justify-content: stretch;
+}
 
     .spoiler-bubble {
         width: 100%;
