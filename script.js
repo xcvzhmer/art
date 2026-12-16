@@ -315,8 +315,11 @@ setInterval(updateExamCountdown, 60 * 1000);
 function startStudy() {
     if (artworks.length === 0) return;
 
-    studyOrder = shuffle(artworks);
-currentArtworkIndex = 0;
+    // ВРЕМЕННО: последовательный порядок для заполнения подсказок.
+    // ВЕРНУТЬ РАНДОМ: studyOrder = shuffle(artworks);
+    studyOrder = [...artworks];
+
+    currentArtworkIndex = 0;
 
     showArtwork();
     showScreen("study");
@@ -455,15 +458,15 @@ function shuffle(array) {
     return result;
 }
 
-
 // ==========================
 // 2 РЕЖИМ. Проверь себя
 // ==========================
 
 function startQuiz() {
-    quizQuestions = shuffle(
-        artworks.filter(artwork => artwork.hashint)
-    );
+    // ВРЕМЕННО: последовательный порядок для заполнения подсказок.
+    // ВЕРНУТЬ РАНДОМ:
+    // quizQuestions = shuffle(artworks.filter(artwork => artwork.hashint));
+    quizQuestions = artworks.filter(artwork => artwork.hashint);
 
     if (quizQuestions.length === 0) {
         console.warn("Нет произведений с полем hint");
