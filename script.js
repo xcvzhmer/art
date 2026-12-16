@@ -19,6 +19,95 @@ let currentQuestionIndex = 0;
 let quizScore = 0;
 let questionAnswered = false;
 
+const PROGRESS_KEY = "artLearningProgress";
+
+let currentMode = "home";
+
+function saveProgress() {
+    const state = {
+        mode: currentMode,
+        studyOrder: studyOrder.map(artwork => artwork.number),
+        currentArtworkIndex,
+        quizQuestions: quizQuestions.map(artwork => artwork.number),
+        currentQuestionIndex,
+        quizScore
+    };
+
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
+}
+
+function restoreProgress() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(PROGRESS_KEY) || "null"
+        );
+
+        if (!saved) return false;
+
+        const artworkMap = new Map(
+            artworks.map(artwork => [artwork.number, artwork])
+        );
+
+        if (saved.mode === "study") {
+            const restoredOrder = saved.studyOrder.map(
+                number => artworkMap.get(number)
+            );
+
+            if (
+                restoredOrder.length === 0 ||
+                restoredOrder.some(artwork => !artwork)
+            ) {
+                return false;
+            }
+
+            studyOrder = restoredOrder;
+
+            currentArtworkIndex = Math.min(
+                Math.max(0, saved.currentArtworkIndex || 0),
+                studyOrder.length - 1
+            );
+
+            showScreen("study");
+            showArtwork();
+
+            return true;
+        }
+
+        if (saved.mode === "quiz") {
+            const restoredQuestions = saved.quizQuestions.map(
+                number => artworkMap.get(number)
+            );
+
+            if (
+                restoredQuestions.length === 0 ||
+                restoredQuestions.some(artwork => !artwork || !artwork.hashint)
+            ) {
+                return false;
+            }
+
+            quizQuestions = restoredQuestions;
+
+            currentQuestionIndex = Math.min(
+                Math.max(0, saved.currentQuestionIndex || 0),
+                quizQuestions.length - 1
+            );
+
+            quizScore = Number(saved.quizScore) || 0;
+
+            showScreen("quiz");
+            showQuestion();
+
+            return true;
+        }
+
+        return false;
+
+    } catch (error) {
+        console.error("Не удалось восстановить прогресс:", error);
+        return false;
+    }
+}
+
 let learnedArtworks = JSON.parse(
     localStorage.getItem("artLearnedArtworks") || "[]"
 );
@@ -39,6 +128,8 @@ function showScreen(name) {
 
     screens[name].classList.add("active");
 
+    currentMode = name;
+
     if (name === "home") {
         $("welcomeView").hidden = false;
         $("modeBackView").hidden = true;
@@ -46,6 +137,7 @@ function showScreen(name) {
     }
 
     updateStats();
+    saveProgress();
 }
 
 
@@ -79,7 +171,9 @@ async function loadArtworks() {
     hashint: Object.prototype.hasOwnProperty.call(item, "hint")
 }));
 
-        updateStats();
+                if (!restoreProgress()) {
+            updateStats();
+        }
 
         console.log(`Загружено произведений: ${artworks.length}`);
 
@@ -192,9 +286,10 @@ function showArtwork() {
         };
 
         imageContainer.appendChild(image);
-    } else {
+        } else {
         imageContainer.textContent = "Изображение отсутствует";
     }
+    saveProgress();
 }
 
 function revealArtwork() {
@@ -366,8 +461,9 @@ function showQuestion() {
             bubble.classList.toggle("revealed");
         });
 
-        container.appendChild(bubble);
+                container.appendChild(bubble);
     });
+    saveProgress();
 }
 
 function nextQuestion() {
