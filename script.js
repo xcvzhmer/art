@@ -174,8 +174,8 @@ async function loadArtworks() {
     hint: String(item.hint ?? ""),
     hashint: Object.prototype.hasOwnProperty.call(item, "hint"),
     fieldOrder: Object.keys(item).filter(key =>
-        ["author", "title", "style", "period", "hint"].includes(key)
-    )
+    ["author", "title", "country", "style", "period", "hint"].includes(key)
+)
 }));
 
                 if (!restoreProgress()) {
@@ -350,8 +350,10 @@ const fieldLabels = {
 };
 
 const fields = artwork.fieldOrder
-    .filter(key => key !== "country")
+    .filter(key => key !== "hint")
     .map(key => [fieldLabels[key], artwork[key]]);
+
+fields.push(["HINT", artwork.hint]);
 
 const cardFields = $("artworkCardFields");
 cardFields.replaceChildren();
@@ -360,21 +362,17 @@ const visibleFields = fields
     .filter(([label, value]) => value && value.trim() !== "")
     .slice(0, 3);
 
-if (visibleFields.length < 3 && artwork.country?.trim()) {
-    visibleFields.push(["COUNTRY", artwork.country]);
-}
-
 visibleFields.forEach(([label, value]) => {
-        const fieldLabel = document.createElement("span");
-        fieldLabel.className = "artwork-card-label";
-        fieldLabel.textContent = label;
+    const fieldLabel = document.createElement("span");
+    fieldLabel.className = "artwork-card-label";
+    fieldLabel.textContent = label;
 
-        const bubble = document.createElement("span");
-        bubble.className = "artwork-card-bubble";
-        bubble.textContent = value;
+    const bubble = document.createElement("span");
+    bubble.className = "artwork-card-bubble";
+    bubble.textContent = value;
 
-        cardFields.append(fieldLabel, bubble);
-    });
+    cardFields.append(fieldLabel, bubble);
+});
 
     // Лицевая сторона
     const imageContainer = $("artworkImage");
