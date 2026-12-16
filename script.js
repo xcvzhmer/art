@@ -72,13 +72,6 @@ async function loadArtworks() {
     hashint: Object.prototype.hasOwnProperty.call(item, "hint")
 }));
 
-        const description = document.querySelector(".welcome p");
-
-        if (description) {
-            description.textContent =
-                `${artworks.length} произведений. Изучай, запоминай, проверяй себя.`;
-        }
-
         updateStats();
 
         console.log(`Загружено произведений: ${artworks.length}`);

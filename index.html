@@ -4,24 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ART — История искусства</title>
+    <title>art.</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="header">
     <div class="logo">ART<span>.</span></div>
-    <div class="header-label">ИСТОРИЯ ИСКУССТВА</div>
+    <div class="header-label">ИСТОРИЯ ИСКУССТВ</div>
 </header>
 
 <main id="app">
 
     <section id="homeScreen" class="screen active">
         <div class="welcome">
-            <div class="eyebrow">ТВОЙ УЧЕБНЫЙ КУРС</div>
-            <h1>История искусства</h1>
-            <p>302 произведения. Изучай, запоминай, проверяй себя.</p>
-            <button id="startStudy">Начать изучение</button>
+            <div class="eyebrow">ПРИВЕТ</div>
+            <h1>скоро экз</h1>
+            <p>много произведений. изучай, запоминай, проверяй себя.</p>
+            <button id="startStudy">Начать</button>
         </div>
 
         <div class="stats">
@@ -31,28 +31,28 @@
             </div>
             <div class="stat">
                 <span class="stat-value" id="quizCount">0</span>
-                <span class="stat-label">Тестов пройдено</span>
+                <span class="stat-label">Попыток</span>
             </div>
             <div class="stat">
                 <span class="stat-value" id="bestScore">—</span>
-                <span class="stat-label">Лучший результат</span>
+                <span class="stat-label">Рекорд</span>
             </div>
         </div>
 
-        <div class="section-heading">ОБУЧЕНИЕ</div>
+        <div class="section-heading">ВЫБИРАЙ РЕЖИМ</div>
 
         <div class="menu-card" id="studyButton">
             <div>
-                <div class="card-title">Изучение произведений</div>
-                <div class="card-description">Карточки, изображения и информация</div>
+                <div class="card-title">Карточки</div>
+                <div class="card-description">Крути, листай, запоминай.</div>
             </div>
             <span class="card-arrow">→</span>
         </div>
 
         <div class="menu-card" id="quizButton">
             <div>
-                <div class="card-title">Проверка знаний</div>
-                <div class="card-description">Вопросы по изученным произведениям</div>
+                <div class="card-title">Проверь себя</div>
+                <div class="card-description">Сколько произведений ты уже реально помнишь?</div>
             </div>
             <span class="card-arrow">→</span>
         </div>
@@ -61,31 +61,31 @@
     <section id="studyScreen" class="screen">
         <button class="back-button" data-back>← Главная</button>
         <div class="screen-heading">
-            <div class="eyebrow">РЕЖИМ ОБУЧЕНИЯ</div>
-            <h1>Произведения</h1>
+            <div class="eyebrow">КАРТОЧКИ</div>
+            <h1>Коллекция</h1>
         </div>
 
         <div class="study-counter" id="studyCounter"></div>
 
         <div class="artwork-card">
-    <button id="artworkFlip" class="artwork-flip" type="button">
-        <span class="artwork-card-inner">
+            <button id="artworkFlip" class="artwork-flip" type="button">
+                <span class="artwork-card-inner">
 
-            <!-- ЛИЦЕВАЯ СТОРОНА -->
-            <span class="artwork-face artwork-front">
-                <span class="artwork-image" id="artworkImage">
-                    <span>ИЗОБРАЖЕНИЕ</span>
+                    <!-- ЛИЦЕВАЯ СТОРОНА -->
+                    <span class="artwork-face artwork-front">
+                        <span class="artwork-image" id="artworkImage">
+                            <span>ИЗОБРАЖЕНИЕ</span>
+                        </span>
+                    </span>
+
+                    <!-- ОБОРОТНАЯ СТОРОНА -->
+                    <span class="artwork-face artwork-back">
+                        <span class="artwork-back-content" id="artworkCardFields"></span>
+                    </span>
+
                 </span>
-            </span>
-
-            <!-- ОБОРОТНАЯ СТОРОНА -->
-            <span class="artwork-face artwork-back">
-                <span class="artwork-back-content" id="artworkCardFields"></span>
-            </span>
-
-        </span>
-    </button>
-</div>
+            </button>
+        </div>
 
         <div class="study-controls">
             <button id="prevArtwork" class="secondary-button">← Назад</button>
@@ -96,8 +96,8 @@
     <section id="quizScreen" class="screen">
         <button class="back-button" data-back>← Главная</button>
         <div class="screen-heading">
-            <div class="eyebrow">ПРОВЕРКА ЗНАНИЙ</div>
-            <h1>Тест</h1>
+            <div class="eyebrow">ПРОВЕРЬ СЕБЯ</div>
+            <h1>Вспоминай</h1>
         </div>
 
         <div class="quiz-progress">
@@ -106,32 +106,32 @@
         </div>
 
         <div class="quiz-card">
-            <div class="eyebrow">ВОПРОС</div>
+            <div class="eyebrow">ПРОИЗВЕДЕНИЕ</div>
             <h2 id="questionText"></h2>
             <div id="answerOptions" class="answer-options"></div>
-<div id="answerFeedback" class="answer-feedback"></div>
+            <div id="answerFeedback" class="answer-feedback"></div>
 
-<div class="quiz-controls">
-    <button id="prevQuestion" class="secondary-button">← Назад</button>
-    <button id="nextQuestion" hidden>Следующее произведение →</button>
-</div>
+            <div class="quiz-controls">
+                <button id="prevQuestion" class="secondary-button">← Назад</button>
+                <button id="nextQuestion" hidden>Следующее произведение →</button>
+            </div>
         </div>
     </section>
 
     <section id="resultScreen" class="screen">
         <div class="result-card">
-            <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+            <div class="eyebrow">ГОТОВО</div>
             <h1>Результат</h1>
             <div class="result-score" id="resultScore"></div>
             <p id="resultMessage"></p>
-            <button id="retryQuiz">Пройти ещё раз</button>
+            <button id="retryQuiz">Ещё раз</button>
             <button class="secondary-button" data-back>На главную</button>
         </div>
     </section>
 
 </main>
 
-<footer>ART · ИСТОРИЯ ИСКУССТВА</footer>
+<footer>ART · ИСТОРИЯ ИСКУССТВ</footer>
 
 <script src="script.js"></script>
 </body>
