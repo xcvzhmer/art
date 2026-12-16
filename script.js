@@ -140,19 +140,36 @@ function showArtwork() {
         `${currentArtworkIndex + 1} / ${artworks.length}`;
 
     // Сброс переворота карточки
+    $("artworkFlip").classList.remove("flipped");
 
-$("artworkFlip").classList.remove("flipped");
+    // Оборотная сторона: максимум 3 заполненных поля
+    const fields = [
+        ["AUTHOR", artwork.author],
+        ["TITLE", artwork.title],
+        ["STYLE", artwork.style],
+        ["PERIOD", artwork.period],
+        ["TRIVIA", artwork.trivia]
+    ];
 
-// Оборотная сторона
+    const cardFields = $("artworkCardFields");
+    cardFields.replaceChildren();
 
-$("artworkCardAuthor").textContent =
-    artwork.author || "—";
+    fields
+        .filter(([label, value]) => value && value.trim() !== "")
+        .slice(0, 3)
+        .forEach(([label, value]) => {
+            const fieldLabel = document.createElement("span");
+            fieldLabel.className = "artwork-card-label";
+            fieldLabel.textContent = label;
 
-$("artworkCardTitle").textContent =
-    artwork.title || "—";
+            const bubble = document.createElement("span");
+            bubble.className = "artwork-card-bubble";
+            bubble.textContent = value;
+
+            cardFields.append(fieldLabel, bubble);
+        });
 
     // Лицевая сторона
-
     const imageContainer = $("artworkImage");
     imageContainer.replaceChildren();
 
