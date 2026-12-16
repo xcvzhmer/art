@@ -1,153 +1,303 @@
 [
   {
     "number": "1",
-    "info": "«Палеолитическая Венера» (от 25 тыс. до н. э.) (Первобытное худ. творчество)",
-    "image": "assets/images/1_row2.jpg"
+    "image": "assets/images/1_row2.jpg",
+    "author": "",
+    "title": "Палеолитическая Венера",
+    "style": "",
+    "period": "От 25 тыс. лет до н. э.",
+    "country": "",
+    "trivia": "Без изображённого лица"
   },
   {
     "number": "2",
-    "info": "Олени в пещере Фон де Гом (поздний палеолит).",
-    "image": "assets/images/2_row3.jpg"
+    "image": "assets/images/2_row3.jpg",
+    "author": "",
+    "title": "Олени в пещере Фон-де-Гом",
+    "style": "",
+    "period": "Поздний палеолит",
+    "country": "",
+    "trivia": "Пещерная живопись"
   },
   {
     "number": "3",
-    "info": "Красные быки (Мадлен, 15 тыс. до н. э.).",
-    "image": "assets/images/3_row4.jpg"
+    "image": "assets/images/3_row4.jpg",
+    "author": "",
+    "title": "Красные быки",
+    "style": "",
+    "period": "Мадлен, 15 тыс. лет до н. э.",
+    "country": "",
+    "trivia": "Палеолитическая живопись"
   },
   {
     "number": "4",
-    "info": "Наскальные рисунки в Тассили`н-Адже`р\nСеверная Африка, Алжир, Сахара (10-6 тыс. до н. э.).",
-    "image": "assets/images/4_row5.jpg"
+    "image": "assets/images/4_row5.jpg",
+    "author": "",
+    "title": "Наскальные рисунки в Тассили-н-Адже́р",
+    "style": "",
+    "period": "10–6 тыс. лет до н. э.",
+    "country": "Северная Африка, Алжир, Сахара",
+    "trivia": "Галерея под открытым небом"
   },
   {
     "number": "5",
-    "info": "Охота на козла (мезолит).",
-    "image": "assets/images/5_row6.jpg"
+    "image": "assets/images/5_row6.jpg",
+    "author": "",
+    "title": "Охота на козла",
+    "style": "",
+    "period": "Мезолит",
+    "country": "",
+    "trivia": "Сцена охоты"
   },
   {
     "number": "6",
-    "info": "Петроглифы «Олени» (неолит).",
-    "image": "assets/images/6_row7.jpg"
+    "image": "assets/images/6_row7.jpg",
+    "author": "",
+    "title": "Петроглифы «Олени»",
+    "style": "Наскальное искусство",
+    "period": "Неолит",
+    "country": "",
+    "trivia": "Изображения животных"
   },
   {
     "number": "7",
-    "info": "Кельтский торквес («крутить») (5-1 вв\nдо н. э.).",
-    "image": "assets/images/7_row8.jpg"
+    "image": "assets/images/7_row8.jpg",
+    "author": "",
+    "title": "Кельтский торквес («крутить»)",
+    "style": "",
+    "period": "V–I (5–1) вв. до н. э.",
+    "country": "",
+    "trivia": "Шейное металлическое украшение"
   },
   {
     "number": "8",
-    "info": "Кельтские украшения.",
-    "image": "assets/images/8_row9.jpg"
+    "image": "assets/images/8_row9.jpg",
+    "author": "",
+    "title": "Кельтские украшения",
+    "style": "",
+    "period": "",
+    "country": "",
+    "trivia": "Сложные орнаменты"
   },
   {
     "number": "9",
-    "info": "Кельтский трискелион.",
-    "image": "assets/images/9_row10.jpg"
+    "image": "assets/images/9_row10.jpg",
+    "author": "",
+    "title": "Кельтский трискелион",
+    "style": "",
+    "period": "",
+    "country": "",
+    "trivia": "Символ тройственности"
   },
   {
     "number": "10",
-    "info": "Скифская золотая пектораль (7-3 вв\nдо н. э.).",
-    "image": "assets/images/10_row11.jpg"
+    "image": "assets/images/10_row11.jpg",
+    "author": "",
+    "title": "Скифская золотая пектораль",
+    "style": "",
+    "period": "VII–III (7–3) вв. до н. э.",
+    "country": "",
+    "trivia": "Золотое нагрудное украшение"
   },
   {
     "number": "11",
-    "info": "Статуя писца Каи (3 тыс. до н.э.) (Др. Египет).",
-    "image": "assets/images/11_row12.jpg"
+    "image": "assets/images/11_row12.jpg",
+    "author": "",
+    "title": "Статуя писца Каи",
+    "style": "",
+    "period": "III (3) тыс. до н. э.",
+    "country": "Древний Египет",
+    "trivia": "Инкрустированные глаза"
   },
   {
     "number": "12",
-    "info": "Статуи царевича Рахотепа и его жены Нофрет (III тыс. до н. э.).",
-    "image": "assets/images/12_row13.jpg"
+    "image": "assets/images/12_row13.jpg",
+    "author": "",
+    "title": "Статуи царевича Рахотепа и его жены Нофрет",
+    "style": "",
+    "period": "III (3) тыс. до н. э.",
+    "country": "",
+    "trivia": "Яркая раскраска фигур"
   },
   {
     "number": "13",
-    "info": "Статуя царского сановника Каапера («Сельский староста») (III тыс. до н. э.).",
-    "image": "assets/images/13_row14.jpg"
+    "image": "assets/images/13_row14.jpg",
+    "author": "",
+    "title": "Статуя царского сановника Каапера («Сельский староста»)",
+    "style": "",
+    "period": "III (3) тыс. до н. э.",
+    "country": "",
+    "trivia": "Деревянная скульптура"
   },
   {
     "number": "14",
-    "info": "Статуя фараона Хефрена (Хафра) (26 в\nдо н. э.).",
-    "image": "assets/images/14_row15.jpg"
+    "image": "assets/images/14_row15.jpg",
+    "author": "",
+    "title": "Статуя фараона Хефрена (Хафра)",
+    "style": "",
+    "period": "XXVI (26) в. до н. э.",
+    "country": "",
+    "trivia": "Скульптура из диорита"
   },
   {
     "number": "15",
-    "info": "Постройка судна\nРельеф гробницы надзирателя пирамид Ти в Саккаре (3 тыс. до н. э.).",
-    "image": "assets/images/15_row16.jpg"
+    "image": "assets/images/15_row16.jpg",
+    "author": "",
+    "title": "Постройка судна. Рельеф гробницы надзирателя пирамид Ти в Саккаре",
+    "style": "Рельеф",
+    "period": "III (3) тыс. до н. э.",
+    "country": "",
+    "trivia": "Древнее судостроение"
   },
   {
     "number": "16",
-    "info": "«Носительницы даров» (мелкая пластика) (20 в. до н. э.).",
-    "image": "assets/images/16_row17.jpg"
+    "image": "assets/images/16_row17.jpg",
+    "author": "",
+    "title": "Носительницы даров",
+    "style": "Мелкая пластика",
+    "period": "XX (20) в. до н. э.",
+    "country": "",
+    "trivia": "Погребальные подношения"
   },
   {
     "number": "17",
-    "info": "Статуя Хатшепсут в женском облике (15 в\nдо н. э.).",
-    "image": "assets/images/17_row18.jpg"
+    "image": "assets/images/17_row18.jpg",
+    "author": "",
+    "title": "Статуя Хатшепсут в женском облике",
+    "style": "",
+    "period": "XV (15) в. до н. э.",
+    "country": "",
+    "trivia": "Женщина-фараон"
   },
   {
     "number": "18",
-    "info": "Статуя Хатшепсут в виде сфинкса (15 в до н. э.).",
-    "image": "assets/images/18_row19.jpg"
+    "image": "assets/images/18_row19.jpg",
+    "author": "",
+    "title": "Статуя Хатшепсут в виде сфинкса",
+    "style": "",
+    "period": "XV (15) в. до н. э.",
+    "country": "",
+    "trivia": "Образ фараона-сфинкса"
   },
   {
     "number": "19",
-    "info": "Статуэтки жреца Аменхотепа и жрицы Раннаи.",
-    "image": "assets/images/19_row20.jpg"
+    "image": "assets/images/19_row20.jpg",
+    "author": "",
+    "title": "Статуэтки жреца Аменхотепа и жрицы Раннаи",
+    "style": "",
+    "period": "",
+    "country": "",
+    "trivia": "Парные фигурки"
   },
   {
     "number": "20",
-    "info": "«Плакальщицы». Рельеф (14 в. до н. э.).",
-    "image": "assets/images/20_row21.jpg"
+    "image": "assets/images/20_row21.jpg",
+    "author": "",
+    "title": "Плакальщицы",
+    "style": "Рельеф",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Погребальный ритуал"
   },
   {
     "number": "21",
-    "info": "4 статуи Рамзеса II (пилон храма Рамзеса II) (13 в. до н. э.).",
-    "image": "assets/images/21_row22.jpg"
+    "image": "assets/images/21_row22.jpg",
+    "author": "",
+    "title": "Четыре статуи Рамзеса II (пилон храма Рамзеса II)",
+    "style": "",
+    "period": "XIII (13) в. до н. э.",
+    "country": "",
+    "trivia": "Монументальный храмовый фасад"
   },
   {
     "number": "22",
-    "info": "Статуя фараона Аменхотепа IV (Эхнатона) (14 в\nдо н. э.).",
-    "image": "assets/images/22_row23.jpg"
+    "image": "assets/images/22_row23.jpg",
+    "author": "",
+    "title": "Статуя фараона Аменхотепа IV (4) (Эхнатона)",
+    "style": "",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Религиозная реформа фараона"
   },
   {
     "number": "23",
-    "info": "Бюст Нефертити (ск\nТутмос-мл.) (14 в. до н. э.).",
-    "image": "assets/images/23_row24.jpg"
+    "image": "assets/images/23_row24.jpg",
+    "author": "Тутмос-младший",
+    "title": "Бюст Нефертити",
+    "style": "",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Амарнская художественная эпоха"
   },
   {
     "number": "24",
-    "info": "Статуя Нефертити (14 в\nдо н. э.).",
-    "image": "assets/images/24_row25.jpg"
+    "image": "assets/images/24_row25.jpg",
+    "author": "",
+    "title": "Статуя Нефертити",
+    "style": "",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Царица Древнего Египта"
   },
   {
     "number": "25",
-    "info": "Дочери Эхнатона\nФрагмент росписи дворца в Ахетатоне (Эль-Амарне) (14 в. до н. э.).",
-    "image": "assets/images/25_row26.jpg"
+    "image": "assets/images/25_row26.jpg",
+    "author": "",
+    "title": "Дочери Эхнатона. Фрагмент росписи дворца в Ахетатоне (Эль-Амарне)",
+    "style": "Роспись",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Царские дочери"
   },
   {
     "number": "26",
-    "info": "Семья фараона Эхнатона\nРельеф.",
-    "image": "assets/images/26_row27.jpg"
+    "image": "assets/images/26_row27.jpg",
+    "author": "",
+    "title": "Семья фараона Эхнатона",
+    "style": "Рельеф",
+    "period": "",
+    "country": "",
+    "trivia": "Семейная сцена"
   },
   {
     "number": "27",
-    "info": "Золотая маска Тутанхамона (14 в\nдо н. э.).",
-    "image": "assets/images/27_row28.jpg"
+    "image": "assets/images/27_row28.jpg",
+    "author": "",
+    "title": "Золотая маска Тутанхамона",
+    "style": "",
+    "period": "XIV (14) в. до н. э.",
+    "country": "",
+    "trivia": "Погребальная царская маска"
   },
   {
     "number": "28",
-    "info": "Богиня любви Иштар (Месопотамия).",
-    "image": "assets/images/28_row29.jpg"
+    "image": "assets/images/28_row29.jpg",
+    "author": "",
+    "title": "Богиня любви Иштар",
+    "style": "",
+    "period": "",
+    "country": "Месопотамия",
+    "trivia": "Богиня любви и войны"
   },
   {
     "number": "29",
-    "info": "Скульптура жреца (Шумер).",
-    "image": "assets/images/29_row30.jpg"
+    "image": "assets/images/29_row30.jpg",
+    "author": "",
+    "title": "Скульптура жреца",
+    "style": "",
+    "period": "",
+    "country": "Шумер",
+    "trivia": "Шумерская храмовая скульптура"
   },
   {
     "number": "30",
-    "info": "Статуя правителя Шумера Гильгамеша.",
-    "image": "assets/images/30_row31.jpg"
+    "image": "assets/images/30_row31.jpg",
+    "author": "",
+    "title": "Статуя правителя Шумера Гильгамеша",
+    "style": "",
+    "period": "",
+    "country": "Шумер",
+    "trivia": "Герой древнего эпоса"
   },
   {
     "number": "31",
@@ -246,37 +396,37 @@
   },
   {
     "number": "50А",
-    "info": "Семь чудес света",
+    "info": "Пирамида Хеопса (одно из семи чудес света), XXVI в. до н. э., Др. Египет.",
     "image": "assets/images/50А_row51.jpg"
   },
   {
     "number": "50Б",
-    "info": "Семь чудес света",
+    "info": "Колосс Родосский (одно из семи чудес света), III в. до н. э., Др. Греция.",
     "image": "assets/images/50Б_row52.jpg"
   },
   {
     "number": "50В",
-    "info": "Семь чудес света",
+    "info": "Александрийский маяк (одно из семи чудес света), III в. до н. э., Др. Египет.",
     "image": "assets/images/50В_row53.jpg"
   },
   {
     "number": "50Г",
-    "info": "Семь чудес света",
+    "info": "Статуя Зевса в Олимпии (одно из семи чудес света), V в. до н. э., Др. Греция.",
     "image": "assets/images/50Г_row54.jpg"
   },
   {
     "number": "50Д",
-    "info": "Семь чудес света",
+    "info": "Висячие сады Семирамиды (одно из семи чудес света), VI в. до н. э., Вавилон.",
     "image": "assets/images/50Д_row55.jpg"
   },
   {
     "number": "50Е",
-    "info": "Семь чудес света",
+    "info": "Мавзолей в Галикарнасе (одно из семи чудес света), IV в. до н. э., Др. Греция.",
     "image": "assets/images/50Е_row56.jpg"
   },
   {
     "number": "50Ж",
-    "info": "Семь чудес света",
+    "info": "Храм Артемиды в Эфесе (одно из семи чудес света), VI в. до н. э., Др. Греция.",
     "image": "assets/images/50Ж_row57.jpg"
   },
   {

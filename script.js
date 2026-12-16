@@ -61,10 +61,16 @@ async function loadArtworks() {
         }
 
         artworks = data.map(item => ({
-            number: String(item.number),
-            info: String(item.info || ""),
-            image: String(item.image || "")
-        }));
+    number: String(item.number),
+    image: String(item.image || ""),
+    author: String(item.author || ""),
+    title: String(item.title || ""),
+    style: String(item.style || ""),
+    period: String(item.period || ""),
+    country: String(item.country || ""),
+    trivia: String(item.trivia ?? ""),
+    hasTrivia: Object.prototype.hasOwnProperty.call(item, "trivia")
+}));
 
         const description = document.querySelector(".welcome p");
 
@@ -244,42 +250,48 @@ function shuffle(array) {
 
 
 // ==========================
-// ТЕСТ
+// ВТОРОЙ РЕЖИМ ИЗУЧЕНИЯ
 // ==========================
 
 function startQuiz() {
-    if (artworks.length < 4) return;
-
-    quizQuestions = shuffle(artworks).slice(
-        0,
-        Math.min(QUIZ_LENGTH, artworks.length)
+    quizQuestions = shuffle(
+        artworks.filter(artwork => artwork.hasTrivia)
     );
 
+    if (quizQuestions.length === 0) {
+        console.warn("Нет произведений с полем trivia");
+        return;
+    }
+
     currentQuestionIndex = 0;
-    quizScore = 0;
 
     showScreen("quiz");
     showQuestion();
 }
 
 function showQuestion() {
-    questionAnswered = false;
-
     const artwork = quizQuestions[currentQuestionIndex];
 
+    $("prevQuestion").disabled = currentQuestionIndex === 0;
+
     $("questionCounter").textContent =
-        `ВОПРОС ${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+        `ПРОИЗВЕДЕНИЕ ${currentQuestionIndex + 1} / ${quizQuestions.length}`;
 
     $("progressBar").style.width =
         `${(currentQuestionIndex / quizQuestions.length) * 100}%`;
 
     $("questionText").textContent =
-        "Какое описание соответствует этому изображению?";
+        "Вспомни всё, что знаешь об этом произведении";
 
     $("answerFeedback").textContent = "";
-    $("nextQuestion").hidden = true;
+    $("nextQuestion").hidden = false;
 
-    // Фотография произведения
+    $("nextQuestion").textContent =
+        currentQuestionIndex === quizQuestions.length - 1
+            ? "Завершить изучение"
+            : "Следующее произведение →";
+
+    // Изображение
 
     let quizImage = $("quizArtworkImage");
 
@@ -299,73 +311,34 @@ function showQuestion() {
     quizImage.src = artwork.image;
     quizImage.alt = `Произведение № ${artwork.number}`;
 
-    // Варианты ответов
+    // Пузыри с информацией
 
-    const wrongAnswers = shuffle(
-        artworks.filter(item => item.number !== artwork.number)
-    ).slice(0, 3);
-
-    const options = shuffle([
-        artwork,
-        ...wrongAnswers
-    ]);
+    const fields = [
+        artwork.author,
+        artwork.title,
+        artwork.style,
+        artwork.period,
+        artwork.country,
+        artwork.trivia
+    ];
 
     const container = $("answerOptions");
     container.replaceChildren();
 
-    options.forEach(option => {
-        const button = document.createElement("button");
+    fields
+        .filter(value => value.trim() !== "")
+        .forEach(value => {
+            const bubble = document.createElement("button");
 
-        button.className = "answer-option";
-        button.textContent = option.info;
-button.dataset.correct = String(option.number === artwork.number);
+            bubble.className = "answer-option spoiler-bubble";
+            bubble.textContent = value;
 
-        button.addEventListener("click", () => {
-            checkAnswer(button, option.number, artwork.number);
+            bubble.addEventListener("click", () => {
+                bubble.classList.toggle("revealed");
+            });
+
+            container.appendChild(bubble);
         });
-
-        container.appendChild(button);
-    });
-}
-
-function checkAnswer(button, selectedNumber, correctNumber) {
-    if (questionAnswered) return;
-
-    questionAnswered = true;
-
-    const buttons = $("answerOptions").querySelectorAll("button");
-
-    buttons.forEach(item => {
-        item.disabled = true;
-
-        if (item.dataset.correct === "true") {
-    item.classList.add("correct");
-}
-    });
-
-    if (selectedNumber === correctNumber) {
-        quizScore++;
-
-        $("answerFeedback").textContent = "Верно!";
-        $("answerFeedback").className = "answer-feedback correct";
-    } else {
-        button.classList.add("incorrect");
-
-        $("answerFeedback").textContent =
-            `Неверно. Правильный ответ: № ${correctNumber}`;
-
-        $("answerFeedback").className = "answer-feedback incorrect";
-    }
-
-    $("progressBar").style.width =
-        `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
-
-    $("nextQuestion").hidden = false;
-
-    $("nextQuestion").textContent =
-        currentQuestionIndex === quizQuestions.length - 1
-            ? "Завершить тест"
-            : "Следующий вопрос →";
 }
 
 function nextQuestion() {
@@ -374,7 +347,14 @@ function nextQuestion() {
     if (currentQuestionIndex < quizQuestions.length) {
         showQuestion();
     } else {
-        finishQuiz();
+        showScreen("home");
+    }
+}
+
+function prevQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion();
     }
 }
 
@@ -419,6 +399,7 @@ $("nextArtwork").addEventListener("click", nextArtwork);
 $("prevArtwork").addEventListener("click", prevArtwork);
 
 $("nextQuestion").addEventListener("click", nextQuestion);
+$("prevQuestion").addEventListener("click", prevQuestion);
 
 $("retryQuiz").addEventListener("click", startQuiz);
 
