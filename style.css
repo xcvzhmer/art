@@ -629,11 +629,13 @@ footer {
     }
 
     .artwork-card-bubble {
-        min-height: 36px;
-        padding: 7px 9px;
-        font-size: 11px;
-        line-height: 1.3;
-    }
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 13px;
+    line-height: 1.3;
+    justify-content: center;
+    text-align: center;
+}
 
     /* ПУЗЫРЬКИ В РЕЖИМЕ «ПРОВЕРЬ СЕБЯ» */
 
