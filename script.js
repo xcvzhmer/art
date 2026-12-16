@@ -38,6 +38,13 @@ function showScreen(name) {
     });
 
     screens[name].classList.add("active");
+
+    if (name === "home") {
+        $("welcomeView").hidden = false;
+        $("modeBackView").hidden = true;
+        $("modeView").hidden = true;
+    }
+
     updateStats();
 }
 
@@ -111,9 +118,8 @@ const best = scores.length ? Math.max(...scores) : null;
 $("bestScore").textContent = best === null ? "—" : `${best}%`;
 }
 
-
 // ==========================
-// ИЗУЧЕНИЕ
+// 1 РЕЖИМ. Карточки
 // ==========================
 
 function startStudy() {
@@ -131,6 +137,9 @@ function showArtwork() {
 
     $("studyCounter").textContent =
         `${currentArtworkIndex + 1} / ${artworks.length}`;
+
+    $("studyProgressBar").style.width =
+    `${((currentArtworkIndex + 1) / studyOrder.length) * 100}%`;
 
     // Сброс переворота карточки
     $("artworkFlip").classList.remove("flipped");
@@ -249,7 +258,7 @@ function shuffle(array) {
 
 
 // ==========================
-// ВТОРОЙ РЕЖИМ ИЗУЧЕНИЯ
+// 2 РЕЖИМ. Проверь себя
 // ==========================
 
 function startQuiz() {
@@ -274,13 +283,13 @@ function showQuestion() {
     $("prevQuestion").disabled = currentQuestionIndex === 0;
 
     $("questionCounter").textContent =
-        `ПРОИЗВЕДЕНИЕ ${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+        `${currentQuestionIndex + 1} / ${quizQuestions.length}`;
 
     $("progressBar").style.width =
-        `${(currentQuestionIndex / quizQuestions.length) * 100}%`;
+    `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
 
     $("questionText").textContent =
-        "Что ты помнишь об этом произведении?";
+        "Помощь тебе под спойлерами";
 
     $("answerFeedback").textContent = "";
     $("nextQuestion").hidden = false;
@@ -403,12 +412,22 @@ function finishQuiz() {
     showScreen("result");
 }
 
-
 // ==========================
 // КНОПКИ
 // ==========================
 
-$("startStudy").addEventListener("click", startStudy);
+$("startStudy").addEventListener("click", () => {
+    $("welcomeView").hidden = true;
+    $("modeBackView").hidden = false;
+    $("modeView").hidden = false;
+});
+
+$("backToWelcome").addEventListener("click", () => {
+    $("modeBackView").hidden = true;
+    $("modeView").hidden = true;
+    $("welcomeView").hidden = false;
+});
+
 $("studyButton").addEventListener("click", startStudy);
 
 $("quizButton").addEventListener("click", startQuiz);

@@ -16,28 +16,38 @@
 
 <main id="app">
 
-    <section id="homeScreen" class="screen active">
+    
+<section id="homeScreen" class="screen active">
+
+    <div id="welcomeView">
         <div class="welcome">
             <div class="eyebrow">ПРИВЕТ</div>
             <h1>скоро экз</h1>
             <p>много произведений. изучай, запоминай, проверяй себя.</p>
             <button id="startStudy">Начать</button>
         </div>
+    </div>
 
-        <div class="stats">
-            <div class="stat">
-                <span class="stat-value" id="learnedCount">0</span>
-                <span class="stat-label">Изучено</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value" id="quizCount">0</span>
-                <span class="stat-label">Попыток</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value" id="bestScore">—</span>
-                <span class="stat-label">Рекорд</span>
-            </div>
+    <div id="modeBackView" hidden>
+        <button id="backToWelcome">← Назад</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-value" id="learnedCount">0</span>
+            <span class="stat-label">Изучено</span>
         </div>
+        <div class="stat">
+            <span class="stat-value" id="quizCount">0</span>
+            <span class="stat-label">Попыток</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="bestScore">—</span>
+            <span class="stat-label">Рекорд</span>
+        </div>
+    </div>
+
+    <div id="modeView" hidden>
 
         <div class="section-heading">ВЫБИРАЙ РЕЖИМ</div>
 
@@ -56,67 +66,75 @@
             </div>
             <span class="card-arrow">→</span>
         </div>
-    </section>
+    </div>
 
-    <section id="studyScreen" class="screen">
-        <button class="back-button" data-back>← Главная</button>
-        <div class="screen-heading">
-            <div class="eyebrow">КАРТОЧКИ</div>
-            <h1>Коллекция</h1>
+</section>
+
+    
+<section id="studyScreen" class="screen">
+    <button class="mode-back-button" data-back>← Назад</button>
+
+    <div class="screen-heading">
+        <div class="eyebrow">КАРТОЧКИ</div>
+        <h1>ну и кто тут у нас</h1>
+    </div>
+
+    <div class="quiz-progress">
+        <span id="studyCounter"></span>
+        <div class="progress-track">
+            <div id="studyProgressBar"></div>
         </div>
+    </div>
 
-        <div class="study-counter" id="studyCounter"></div>
-
-        <div class="artwork-card">
-            <button id="artworkFlip" class="artwork-flip" type="button">
-                <span class="artwork-card-inner">
-
-                    <!-- ЛИЦЕВАЯ СТОРОНА -->
-                    <span class="artwork-face artwork-front">
-                        <span class="artwork-image" id="artworkImage">
-                            <span>ИЗОБРАЖЕНИЕ</span>
-                        </span>
+    <div class="artwork-card">
+        <button id="artworkFlip" class="artwork-flip" type="button">
+            <span class="artwork-card-inner">
+                <span class="artwork-face artwork-front">
+                    <span class="artwork-image" id="artworkImage">
+                        <span>ИЗОБРАЖЕНИЕ</span>
                     </span>
-
-                    <!-- ОБОРОТНАЯ СТОРОНА -->
-                    <span class="artwork-face artwork-back">
-                        <span class="artwork-back-content" id="artworkCardFields"></span>
-                    </span>
-
                 </span>
-            </button>
-        </div>
 
-        <div class="study-controls">
-            <button id="prevArtwork" class="secondary-button">← Назад</button>
-            <button id="nextArtwork">Далее →</button>
-        </div>
-    </section>
+                <span class="artwork-face artwork-back">
+                    <span class="artwork-back-content" id="artworkCardFields"></span>
+                </span>
+            </span>
+        </button>
+    </div>
 
-    <section id="quizScreen" class="screen">
-        <button class="back-button" data-back>← Главная</button>
-        <div class="screen-heading">
-            <div class="eyebrow">ПРОВЕРЬ СЕБЯ</div>
-            <h1>Вспоминай</h1>
-        </div>
+    <div class="study-controls">
+        <button id="prevArtwork" class="secondary-button">← Назад</button>
+        <button id="nextArtwork">Далее →</button>
+    </div>
+</section>
 
-        <div class="quiz-progress">
-            <span id="questionCounter"></span>
-            <div class="progress-track"><div id="progressBar"></div></div>
-        </div>
+<section id="quizScreen" class="screen">
+    <button class="mode-back-button" data-back>← Назад</button>
 
-        <div class="quiz-card">
-            <div class="eyebrow">ПРОИЗВЕДЕНИЕ</div>
-            <h2 id="questionText"></h2>
-            <div id="answerOptions" class="answer-options"></div>
-            <div id="answerFeedback" class="answer-feedback"></div>
+    <div class="screen-heading">
+        <div class="eyebrow">ПРОВЕРЬ СЕБЯ</div>
+        <h1>Что ты помнишь об этом произведении?</h1>
+    </div>
 
-            <div class="quiz-controls">
-                <button id="prevQuestion" class="secondary-button">← Назад</button>
-                <button id="nextQuestion" hidden>Следующее произведение →</button>
-            </div>
+    <div class="quiz-progress">
+        <span id="questionCounter"></span>
+        <div class="progress-track">
+            <div id="progressBar"></div>
         </div>
-    </section>
+    </div>
+
+    <div class="quiz-card">
+        <h2 id="questionText"></h2>
+        <div id="answerOptions" class="answer-options"></div>
+        <div id="answerFeedback" class="answer-feedback"></div>
+
+        <div class="quiz-controls">
+            <button id="prevQuestion" class="secondary-button">← Назад</button>
+            <button id="nextQuestion" hidden>Следующее произведение →</button>
+        </div>
+    </div>
+</section>
+
 
     <section id="resultScreen" class="screen">
         <div class="result-card">
