@@ -349,11 +349,10 @@ const fieldLabels = {
     country: "COUNTRY"
 };
 
-const fields = artwork.fieldOrder
-    .filter(key => key !== "hint")
-    .map(key => [fieldLabels[key], artwork[key]]);
-
-fields.push(["HINT", artwork.hint]);
+const fields = artwork.fieldOrder.map(key => [
+    fieldLabels[key],
+    artwork[key]
+]);
 
 const cardFields = $("artworkCardFields");
 cardFields.replaceChildren();
