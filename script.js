@@ -567,10 +567,6 @@ reviewSettingsButton.addEventListener("click", () => {
 // СТАТИСТИКА
 // ==========================
 
-// ВРЕМЕННЫЙ СБРОС МОЕЙ СТАТИСТИКИ
-localStorage.removeItem("artLearnedArtworks");
-localStorage.removeItem("artTodayLearned");
-
 function getRussianPlural(number, forms) {
     const n = Math.abs(number) % 100;
     const lastDigit = n % 10;
