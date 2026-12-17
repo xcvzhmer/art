@@ -50,6 +50,44 @@ function restoreProgress() {
         const artworkMap = new Map(
             artworks.map(artwork => [artwork.number, artwork])
         );
+        // Восстанавливаем очереди карточек и проверки независимо от экрана
+if (Array.isArray(saved.studyOrder)) {
+    const restoredStudyOrder = saved.studyOrder.map(
+        number => artworkMap.get(number)
+    );
+
+    if (
+        restoredStudyOrder.length > 0 &&
+        restoredStudyOrder.every(Boolean)
+    ) {
+        studyOrder = restoredStudyOrder;
+
+        currentArtworkIndex = Math.min(
+            Math.max(0, Number(saved.currentArtworkIndex) || 0),
+            studyOrder.length - 1
+        );
+    }
+}
+
+if (Array.isArray(saved.quizQuestions)) {
+    const restoredQuestions = saved.quizQuestions.map(
+        number => artworkMap.get(number)
+    );
+
+    if (
+        restoredQuestions.length > 0 &&
+        restoredQuestions.every(artwork => artwork && artwork.hashint)
+    ) {
+        quizQuestions = restoredQuestions;
+
+        currentQuestionIndex = Math.min(
+            Math.max(0, Number(saved.currentQuestionIndex) || 0),
+            quizQuestions.length - 1
+        );
+
+        quizScore = Number(saved.quizScore) || 0;
+    }
+}
             // Восстанавливаем очередь Review независимо от экрана
         if (Array.isArray(saved.reviewOrder)) {
             const restoredReviewOrder = saved.reviewOrder.map(
@@ -717,11 +755,11 @@ setInterval(updateStats, 60 * 1000);
 function startStudy() {
     if (artworks.length === 0) return;
 
-    // ВРЕМЕННО: последовательный порядок для заполнения подсказок.
-    // ВЕРНУТЬ РАНДОМ: studyOrder = shuffle(artworks);
-    studyOrder = [...artworks];
-
-    currentArtworkIndex = 0;
+    // Создаём очередь только при первом запуске
+    if (studyOrder.length === 0) {
+        studyOrder = [...artworks];
+        currentArtworkIndex = 0;
+    }
 
     showArtwork();
     showScreen("study");
@@ -856,17 +894,16 @@ function shuffle(array) {
 // ==========================
 
 function startQuiz() {
-    // ВРЕМЕННО: последовательный порядок для заполнения подсказок.
-    // ВЕРНУТЬ РАНДОМ:
-    // quizQuestions = shuffle(artworks.filter(artwork => artwork.hashint));
-    quizQuestions = artworks.filter(artwork => artwork.hashint);
+    // Создаём очередь только при первом запуске
+    if (quizQuestions.length === 0) {
+        quizQuestions = artworks.filter(artwork => artwork.hashint);
+        currentQuestionIndex = 0;
+    }
 
     if (quizQuestions.length === 0) {
         console.warn("Нет произведений с полем hint");
         return;
     }
-
-    currentQuestionIndex = 0;
 
     showScreen("quiz");
     showQuestion();
