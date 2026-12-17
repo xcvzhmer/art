@@ -754,3 +754,127 @@ footer {
 [hidden] {
     display: none !important;
 }
+
+
+/* =================================
+   3 MODE. REVIEW
+================================= */
+
+/* Основная карточка */
+.review-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Изображение */
+.review-image-frame {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.review-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Блок вопроса */
+.review-question {
+    margin-top: 24px;
+}
+
+.review-question-label {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Варианты ответа */
+.review-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.review-option {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.review-option:hover {
+    background: var(--surface-hover);
+}
+
+/* Состояния ответов — подключим к JS позже */
+.review-option.wrong {
+    border-color: var(--danger);
+    background: rgba(228, 125, 125, 0.08);
+}
+
+.review-option.correct {
+    border-color: var(--accent);
+    background: rgba(139, 195, 74, 0.08);
+}
+
+/* Навигация */
+.review-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.review-controls button {
+    min-width: 110px;
+}
+
+/* =================================
+   REVIEW. MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .review-card {
+        padding: 16px;
+    }
+
+    .review-image-frame {
+        height: 240px;
+    }
+
+    .review-option {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+    .review-controls button {
+        flex: 1;
+        min-width: 0;
+    }
+
+}

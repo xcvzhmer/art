@@ -48,24 +48,36 @@
 
     <div id="modeView" hidden>
 
-        <div class="section-heading">ВЫБИРАЙ РЕЖИМ</div>
+    <div class="section-heading">ВЫБИРАЙ РЕЖИМ</div>
 
-        <div class="menu-card" id="studyButton">
-            <div>
-                <div class="card-title">Карточки</div>
-                <div class="card-description">Крути, листай, запоминай.</div>
-            </div>
-            <span class="card-arrow">→</span>
+    <!-- 1 РЕЖИМ. КАРТОЧКИ -->
+    <div class="menu-card" id="studyButton">
+        <div>
+            <div class="card-title">Карточки</div>
+            <div class="card-description">Крути, листай, запоминай.</div>
         </div>
-
-        <div class="menu-card" id="quizButton">
-            <div>
-                <div class="card-title">Проверь себя</div>
-                <div class="card-description">Сколько произведений ты уже реально помнишь?</div>
-            </div>
-            <span class="card-arrow">→</span>
-        </div>
+        <span class="card-arrow">→</span>
     </div>
+
+    <!-- 2 РЕЖИМ. ПРОВЕРЬ СЕБЯ -->
+    <div class="menu-card" id="quizButton">
+        <div>
+            <div class="card-title">Проверь себя</div>
+            <div class="card-description">Сколько произведений ты уже реально помнишь?</div>
+        </div>
+        <span class="card-arrow">→</span>
+    </div>
+
+    <!-- 3 РЕЖИМ. REVIEW -->
+    <div class="menu-card" id="reviewButton">
+        <div>
+            <div class="card-title">Повторение</div>
+            <div class="card-description">Закрепляй знания и проверяй свою память.</div>
+        </div>
+        <span class="card-arrow">→</span>
+    </div>
+
+</div>
 
 </section>
 
@@ -134,6 +146,77 @@
     </div>
 </section>
 
+
+<!-- ==============================
+     3 MODE. REVIEW
+============================== -->
+
+<section id="reviewScreen" class="screen">
+
+    <!-- Кнопка возврата к выбору режимов -->
+    <button class="mode-back-button" data-back>← Назад</button>
+
+    <!-- Заголовок режима -->
+    <div class="screen-heading">
+        <div class="eyebrow">ПОВТОРЕНИЕ</div>
+        <h1>А что это за произведение?</h1>
+    </div>
+
+    <!-- Прогресс повторения -->
+    <div class="quiz-progress">
+        <span id="reviewCounter">1 / 306</span>
+        <div class="progress-track">
+            <div id="reviewProgressBar"></div>
+        </div>
+    </div>
+
+    <!-- Карточка с произведением и вариантами -->
+    <div class="review-card">
+
+        <!-- Изображение произведения -->
+        <div class="review-image-frame">
+            <span>ИЗОБРАЖЕНИЕ</span>
+        </div>
+
+        <!-- Варианты ответа -->
+        <div class="review-question">
+            <div class="review-question-label">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</div>
+
+            <div class="review-options">
+
+                <!-- Вариант ответа -->
+                <button class="review-option" type="button">
+                    Вариант ответа №1
+                </button>
+
+                <button class="review-option" type="button">
+                    Вариант ответа №2
+                </button>
+
+                <button class="review-option" type="button">
+                    Вариант ответа №3
+                </button>
+
+                <button class="review-option" type="button">
+                    Вариант ответа №4
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Навигация между произведениями -->
+        <div class="review-controls">
+            <button class="secondary-button" type="button" disabled>
+                ← Назад
+            </button>
+
+            <button type="button" disabled>
+                Далее →
+            </button>
+        </div>
+
+    </div>
+</section>
 
     <section id="resultScreen" class="screen">
         <div class="result-card">
