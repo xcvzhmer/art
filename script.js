@@ -571,6 +571,17 @@ reviewSettingsButton.addEventListener("click", () => {
 localStorage.removeItem("artLearnedArtworks");
 localStorage.removeItem("artTodayLearned");
 
+function getRussianPlural(number, forms) {
+    const n = Math.abs(number) % 100;
+    const lastDigit = n % 10;
+
+    if (n >= 11 && n <= 14) return forms[2];
+    if (lastDigit === 1) return forms[0];
+    if (lastDigit >= 2 && lastDigit <= 4) return forms[1];
+
+    return forms[2];
+}
+
 function getMoscowDate() {
     const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Europe/Moscow",
@@ -653,7 +664,6 @@ function getDaysUntilExam() {
     );
 }
 
-
 function updateExamCountdown() {
     const countdown = $("examCountdown");
     const label = $("examCountdownLabel");
@@ -661,9 +671,10 @@ function updateExamCountdown() {
     const remaining = new Date(EXAM_DATETIME).getTime() - Date.now();
 
     countdown.classList.remove("exam-finished");
+
     if (remaining <= 0) {
         countdown.textContent = "!!!";
-    countdown.classList.add("exam-finished");
+        countdown.classList.add("exam-finished");
         label.textContent = "Экзамен позади!";
         return;
     }
@@ -671,11 +682,21 @@ function updateExamCountdown() {
     const hoursRemaining = remaining / 3600000;
 
     if (hoursRemaining <= EXAM_HOURS_THRESHOLD) {
-        countdown.textContent = Math.ceil(hoursRemaining);
-        label.textContent = "Часов до экзамена";
+        const hours = Math.ceil(hoursRemaining);
+
+        countdown.textContent = hours;
+        label.textContent = getRussianPlural(
+            hours,
+            ["Час до экзамена", "Часа до экзамена", "Часов до экзамена"]
+        );
     } else {
-        countdown.textContent = getDaysUntilExam();
-        label.textContent = "Дней до экзамена";
+        const days = getDaysUntilExam();
+
+        countdown.textContent = days;
+        label.textContent = getRussianPlural(
+            days,
+            ["День до экзамена", "Дня до экзамена", "Дней до экзамена"]
+        );
     }
 }
 
