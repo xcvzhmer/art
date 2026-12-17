@@ -71,7 +71,7 @@
     <!-- 3 РЕЖИМ. REVIEW -->
     <div class="menu-card" id="reviewButton">
         <div>
-            <div class="card-title">Повторение</div>
+            <div class="card-title">Повторение 1.0</div>
             <div class="card-description">Закрепляй знания и проверяй свою память.</div>
         </div>
         <span class="card-arrow">→</span>
@@ -153,8 +153,52 @@
 
 <section id="reviewScreen" class="screen">
 
-    <!-- Кнопка возврата к выбору режимов -->
-    <button class="mode-back-button" data-back>← Назад</button>
+    <!-- Навигация и настройки -->
+<div class="review-topbar">
+
+    <button class="mode-back-button" data-back>
+        ← Назад
+    </button>
+
+    <button
+        class="review-settings-button"
+        id="reviewSettingsButton"
+        type="button"
+        aria-expanded="false"
+    >
+        Настройки
+    </button>
+
+</div>
+
+<!-- Панель настроек -->
+<div class="review-settings" id="reviewSettings" hidden>
+
+    <label class="review-switch">
+        <span>Автор</span>
+        <input type="checkbox" id="reviewAuthorToggle" checked>
+        <span class="switch-slider"></span>
+    </label>
+
+    <label class="review-switch">
+        <span>Название</span>
+        <input type="checkbox" id="reviewTitleToggle" checked>
+        <span class="switch-slider"></span>
+    </label>
+
+    <label class="review-switch">
+        <span>Стиль</span>
+        <input type="checkbox" id="reviewStyleToggle" checked>
+        <span class="switch-slider"></span>
+    </label>
+
+    <label class="review-switch">
+        <span>Период</span>
+        <input type="checkbox" id="reviewPeriodToggle" checked>
+        <span class="switch-slider"></span>
+    </label>
+
+</div>
 
     <!-- Заголовок режима -->
     <div class="screen-heading">
@@ -170,38 +214,61 @@
         </div>
     </div>
 
-    <!-- Карточка с произведением и вариантами -->
-    <div class="review-card">
+        <!-- Карточка с произведением и вариантами ответа -->
+    <div class="review-card" id="reviewCard">
 
         <!-- Изображение произведения -->
         <div class="review-image-frame">
-    <img id="reviewImage" src="" alt="Произведение искусства">
-</div>
+            <img id="reviewImage" src="" alt="Произведение искусства">
+        </div>
 
         <!-- Варианты ответа -->
         <div class="review-question">
             <div class="review-question-label">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</div>
 
             <div class="review-options">
-
                 <div class="review-options" id="reviewOptions"></div>
+            </div>
+
+            <!-- Навигация между произведениями -->
+            <div class="review-controls">
+                <button
+                    class="secondary-button"
+                    id="reviewPrev"
+                    type="button"
+                    disabled
+                >
+                    ← Назад
+                </button>
+
+                <button id="reviewNext" type="button" disabled>
+                    Далее →
+                </button>
+            </div>
         </div>
 
-        <!-- Навигация между произведениями -->
-        <div class="review-controls">
-    <button
-        class="secondary-button"
-        id="reviewPrev"
-        type="button"
-        disabled
-    >
-        ← Назад
-    </button>
+    </div>
 
-    <button id="reviewNext" type="button" disabled>
-        Далее →
-    </button>
-</div>
+    <!-- Завершение курса -->
+    <div class="review-complete" id="reviewComplete" hidden>
+
+        <div class="review-complete-icon">✦</div>
+
+        <div class="eyebrow">ПОВТОРЕНИЕ 1.0</div>
+
+        <h1>Курс завершён!</h1>
+
+        <div class="review-complete-count">306 / 306</div>
+
+        <p>Ты познакомилась со всеми произведениями каталога.</p>
+
+        <button
+            class="secondary-button"
+            id="reviewCompleteBack"
+            type="button"
+        >
+            Вернуться к произведениям
+        </button>
 
     </div>
 </section>

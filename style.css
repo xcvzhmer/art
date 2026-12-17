@@ -879,3 +879,221 @@ footer {
     }
 
 }
+
+/* ==============================
+   REVIEW SETTINGS
+============================== */
+
+.review-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.review-settings-button {
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 9px 13px;
+    color: #e0e0e0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.review-settings {
+    margin: 14px 0 20px;
+    padding: 14px 18px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.review-settings[hidden] {
+    display: none;
+}
+
+.review-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    color: #e0e0e0;
+    cursor: pointer;
+}
+
+/* Прячем стандартный checkbox */
+.review-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Переключатель */
+.switch-slider {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    background: #444;
+    border-radius: 20px;
+    transition: background 0.2s ease;
+}
+
+/* Белый шарик */
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 3px;
+    left: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+/* Включено */
+.review-switch input:checked + .switch-slider {
+    background: #8bc34a;
+}
+
+.review-switch input:checked + .switch-slider::before {
+    transform: translateX(20px);
+}
+
+/* REVIEW TOPBAR */
+
+.review-topbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.review-topbar .mode-back-button,
+.review-topbar .review-settings-button {
+    box-sizing: border-box;
+    height: 43px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    border-radius: 8px;
+    white-space: nowrap;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Заблокированный переключатель */
+
+.review-switch input:disabled + .switch-slider {
+    background: #35402f;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.review-switch input:disabled + .switch-slider::before {
+    background: #c5c5c5;
+}
+
+.review-switch:has(input:disabled) {
+    cursor: not-allowed;
+}
+
+.review-switch:has(input:disabled) > span:first-child {
+    color: #777;
+}
+
+.review-settings-hint {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #333;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =================================
+   REVIEW — COURSE COMPLETE
+================================= */
+
+.review-complete {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 55px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.review-complete-icon {
+    display: none;
+}
+
+.review-complete .eyebrow {
+    margin-bottom: 12px;
+}
+
+.review-complete h1 {
+    font-size: clamp(26px, 4vw, 32px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.review-complete-count {
+    margin: 30px 0 14px;
+    color: var(--accent);
+    font-size: 56px;
+    line-height: 1.1;
+}
+
+.review-complete p {
+    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .review-complete {
+        padding: 40px 20px;
+    }
+
+    .review-complete-count {
+        font-size: 46px;
+    }
+}
+
+/* Убираем элементы обычного вопроса при завершении */
+#reviewScreen:has(#reviewComplete:not([hidden])) .review-topbar,
+#reviewScreen:has(#reviewComplete:not([hidden])) .screen-heading,
+#reviewScreen:has(#reviewComplete:not([hidden])) .quiz-progress {
+    display: none;
+}
+
+#reviewComplete button {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: background .2s, border-color .2s, color .2s;
+    filter: none;
+}
+
+#reviewComplete button:hover {
+    background: #292929;
+    border-color: var(--accent);
+    color: var(--accent);
+    filter: none;
+}

@@ -50,6 +50,24 @@ function restoreProgress() {
         const artworkMap = new Map(
             artworks.map(artwork => [artwork.number, artwork])
         );
+            // Восстанавливаем очередь Review независимо от экрана
+        if (Array.isArray(saved.reviewOrder)) {
+            const restoredReviewOrder = saved.reviewOrder.map(
+                number => artworkMap.get(number)
+            );
+
+            if (
+                restoredReviewOrder.length === artworks.length &&
+                restoredReviewOrder.every(Boolean)
+            ) {
+                reviewOrder = restoredReviewOrder;
+
+                reviewIndex = Math.min(
+                    Math.max(0, Number(saved.reviewIndex) || 0),
+                    reviewOrder.length - 1
+                );
+            }
+        }
 
         if (saved.mode === "study") {
             const restoredOrder = saved.studyOrder.map(
@@ -88,7 +106,7 @@ function restoreProgress() {
                 return false;
             }
 
-            quizQuestions = restoredQuestions;
+                        quizQuestions = restoredQuestions;
 
             currentQuestionIndex = Math.min(
                 Math.max(0, saved.currentQuestionIndex || 0),
@@ -104,29 +122,11 @@ function restoreProgress() {
         }
 
         if (saved.mode === "review") {
-    const restoredOrder = saved.reviewOrder.map(
-        number => artworkMap.get(number)
-    );
+            showScreen("review");
+            showReviewQuestion();
 
-    if (
-        restoredOrder.length !== artworks.length ||
-        restoredOrder.some(artwork => !artwork)
-    ) {
-        return false;
-    }
-
-    reviewOrder = restoredOrder;
-
-    reviewIndex = Math.min(
-        Math.max(0, saved.reviewIndex || 0),
-        reviewOrder.length - 1
-    );
-
-    showScreen("review");
-    showReviewQuestion();
-
-    return true;
-}
+            return true;
+        }
 
         return false;
 
@@ -229,14 +229,26 @@ async function loadArtworks() {
 // ==========================
 
 function formatReviewAnswer(artwork) {
-    return [
-        artwork.author,
-        artwork.title,
-        artwork.style,
-        artwork.period
-    ]
-        .filter(value => value && value.trim() !== "")
-        .join(", ");
+    const fields = [
+        { value: artwork.author, enabled: reviewSettings.author },
+        { value: artwork.title, enabled: reviewSettings.title },
+        { value: artwork.style, enabled: reviewSettings.style },
+        { value: artwork.period, enabled: reviewSettings.period }
+    ];
+
+    const selectedFields = fields
+        .filter(field => field.enabled && field.value?.trim())
+        .map(field => field.value);
+
+    // Если выбранные поля не дали ответа,
+    // берём первое доступное поле по приоритету
+    if (selectedFields.length === 0) {
+        const fallback = fields.find(field => field.value?.trim());
+
+        return fallback ? fallback.value : "";
+    }
+
+    return selectedFields.join(", ");
 }
 
 // REVIEW — ЧИСЛОВОЙ НОМЕР
@@ -327,27 +339,112 @@ function generateReviewOptions(correctArtwork) {
 let reviewOrder = [];
 let reviewIndex = 0;
 let reviewAnswered = false;
+let reviewHadMistake = false;
+
+
+// ==============================
+// REVIEW SETTINGS STATE
+// ==============================
+
+const REVIEW_SETTINGS_KEY = "art_review_settings_v1";
+
+const defaultReviewSettings = {
+    author: true,
+    title: true,
+    style: true,
+    period: true
+};
+
+let reviewSettings = { ...defaultReviewSettings };
+
+// Загружаем сохранённые настройки
+try {
+    const savedSettings = JSON.parse(
+        localStorage.getItem(REVIEW_SETTINGS_KEY)
+    );
+
+    if (savedSettings) {
+        reviewSettings = {
+            author: savedSettings.author !== false,
+            title: savedSettings.title !== false,
+            style: savedSettings.style === true,
+            period: savedSettings.period === true
+        };
+    }
+} catch (error) {
+    reviewSettings = { ...defaultReviewSettings };
+}
+
+// Автор или Название должны быть включены
+if (!reviewSettings.author && !reviewSettings.title) {
+    reviewSettings.author = true;
+}
+
+// Связываем настройки с переключателями
+const reviewFieldToggles = {
+    author: $("reviewAuthorToggle"),
+    title: $("reviewTitleToggle"),
+    style: $("reviewStyleToggle"),
+    period: $("reviewPeriodToggle")
+};
+
+// Выставляем сохранённые состояния
+function updateReviewToggles() {
+    Object.entries(reviewFieldToggles).forEach(([field, toggle]) => {
+        toggle.checked = reviewSettings[field];
+
+        // Нельзя выключить последнее основное поле
+        toggle.disabled =
+            (field === "author" && !reviewSettings.title) ||
+            (field === "title" && !reviewSettings.author);
+    });
+}
+
+updateReviewToggles();
+
+Object.entries(reviewFieldToggles).forEach(([field, toggle]) => {
+    toggle.addEventListener("change", () => {
+        reviewSettings[field] = toggle.checked;
+
+        updateReviewToggles();
+
+        localStorage.setItem(
+            REVIEW_SETTINGS_KEY,
+            JSON.stringify(reviewSettings)
+        );
+
+        if (reviewOrder.length > 0) {
+            showReviewQuestion();
+        }
+    });
+});
+
 
 function startReview() {
     currentMode = "review";
-    // Перемешиваем весь каталог
-    reviewOrder = [...artworks];
 
-    for (let i = reviewOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [reviewOrder[i], reviewOrder[j]] =
-            [reviewOrder[j], reviewOrder[i]];
+    // Создаём очередь только при первом запуске
+    if (reviewOrder.length === 0) {
+        reviewOrder = [...artworks];
+
+        for (let i = reviewOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [reviewOrder[i], reviewOrder[j]] =
+                [reviewOrder[j], reviewOrder[i]];
+        }
+
+        reviewIndex = 0;
     }
 
-    reviewIndex = 0;
-    showReviewQuestion();
     showScreen("review");
+    showReviewQuestion();
 }
 
 function showReviewQuestion() {
     const artwork = reviewOrder[reviewIndex];
 
     reviewAnswered = false;
+    reviewHadMistake = false;
 
     // Изображение
     const image = $("reviewImage");
@@ -378,12 +475,16 @@ function showReviewQuestion() {
         button.type = "button";
         button.textContent = option.answer;
 
-        button.addEventListener("click", () => {
-            if (reviewAnswered && option.isCorrect) return;
+                button.addEventListener("click", () => {
+            if (reviewAnswered) return;
 
-                        if (option.isCorrect) {
+            if (option.isCorrect) {
                 button.classList.add("correct");
                 reviewAnswered = true;
+
+                if (!reviewHadMistake) {
+                    markArtworkLearned(artwork.number);
+                }
 
                 container.querySelectorAll("button").forEach(
                     answerButton => answerButton.disabled = true
@@ -391,8 +492,11 @@ function showReviewQuestion() {
 
                 $("reviewNext").disabled = false;
                 saveProgress();
+
             } else {
                 button.classList.add("wrong");
+                reviewHadMistake = true;
+
                 $("reviewNext").disabled = false;
                 saveProgress();
             }
@@ -413,8 +517,8 @@ function nextReviewQuestion() {
         reviewIndex++;
         showReviewQuestion();
     } else {
-        // Временное завершение сессии
-        showScreen("home");
+        document.getElementById("reviewCard").hidden = true;
+        document.getElementById("reviewComplete").hidden = false;
     }
 }
 
@@ -428,8 +532,32 @@ function prevReviewQuestion() {
 $("reviewNext").addEventListener("click", nextReviewQuestion);
 $("reviewPrev").addEventListener("click", prevReviewQuestion);
 
+$("reviewCompleteBack").addEventListener("click", () => {
+    $("reviewComplete").hidden = true;
+    $("reviewCard").hidden = false;
+
+    showReviewQuestion();
+});
+
 const EXAM_DATETIME = "2026-12-23T09:00:00+03:00";
 const EXAM_HOURS_THRESHOLD = 48;
+
+// ==============================
+// REVIEW SETTINGS PANEL
+// ==============================
+
+const reviewSettingsButton = $("reviewSettingsButton");
+const reviewSettingsPanel = $("reviewSettings");
+
+reviewSettingsButton.addEventListener("click", () => {
+    const isOpen = !reviewSettingsPanel.hidden;
+
+    reviewSettingsPanel.hidden = isOpen;
+    reviewSettingsButton.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+    );
+});
 
 // ==========================
 // СТАТИСТИКА
@@ -487,6 +615,23 @@ function markArtworkLearnedToday(artworkNumber) {
     }
 }
 
+function markArtworkLearned(artworkNumber) {
+    const number = String(artworkNumber);
+
+    const learnedNumbers = learnedArtworks.map(String);
+
+    if (learnedNumbers.includes(number)) return;
+
+    learnedArtworks.push(number);
+
+    localStorage.setItem(
+        "artLearnedArtworks",
+        JSON.stringify(learnedArtworks)
+    );
+
+    markArtworkLearnedToday(number);
+}
+
 function getDaysUntilExam() {
     const today = getMoscowDate();
     const examDate = EXAM_DATETIME.slice(0, 10);
@@ -538,7 +683,7 @@ function updateStats() {
     $("todayLearnedCount").textContent =
         getTodayLearnedData().artworks.length;
 }
-setInterval(updateExamCountdown, 60 * 1000);
+setInterval(updateStats, 60 * 1000);
 
 // ==========================
 // 1 РЕЖИМ. Карточки
@@ -643,18 +788,7 @@ function revealArtwork() {
         ? "Показать информацию"
         : "Скрыть информацию";
 
-    if (!details.hidden) {
-        const number = artwork.number;
-
-        if (!learnedArtworks.includes(number)) {
-            learnedArtworks.push(number);
-
-            localStorage.setItem(
-                "artLearnedArtworks",
-                JSON.stringify(learnedArtworks)
-            );
-        }
-
+        if (!details.hidden) {
         updateStats();
     }
 }
