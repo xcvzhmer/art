@@ -175,8 +175,8 @@
 
         <!-- Изображение произведения -->
         <div class="review-image-frame">
-            <span>ИЗОБРАЖЕНИЕ</span>
-        </div>
+    <img id="reviewImage" src="" alt="Произведение искусства">
+</div>
 
         <!-- Варианты ответа -->
         <div class="review-question">
@@ -184,36 +184,24 @@
 
             <div class="review-options">
 
-                <!-- Вариант ответа -->
-                <button class="review-option" type="button">
-                    Вариант ответа №1
-                </button>
-
-                <button class="review-option" type="button">
-                    Вариант ответа №2
-                </button>
-
-                <button class="review-option" type="button">
-                    Вариант ответа №3
-                </button>
-
-                <button class="review-option" type="button">
-                    Вариант ответа №4
-                </button>
-
-            </div>
+                <div class="review-options" id="reviewOptions"></div>
         </div>
 
         <!-- Навигация между произведениями -->
         <div class="review-controls">
-            <button class="secondary-button" type="button" disabled>
-                ← Назад
-            </button>
+    <button
+        class="secondary-button"
+        id="reviewPrev"
+        type="button"
+        disabled
+    >
+        ← Назад
+    </button>
 
-            <button type="button" disabled>
-                Далее →
-            </button>
-        </div>
+    <button id="reviewNext" type="button" disabled>
+        Далее →
+    </button>
+</div>
 
     </div>
 </section>

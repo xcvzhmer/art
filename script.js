@@ -26,13 +26,15 @@ let currentMode = "home";
 
 function saveProgress() {
     const state = {
-        mode: currentMode,
-        studyOrder: studyOrder.map(artwork => artwork.number),
-        currentArtworkIndex,
-        quizQuestions: quizQuestions.map(artwork => artwork.number),
-        currentQuestionIndex,
-        quizScore
-    };
+    mode: currentMode,
+    studyOrder: studyOrder.map(artwork => artwork.number),
+    currentArtworkIndex,
+    quizQuestions: quizQuestions.map(artwork => artwork.number),
+    currentQuestionIndex,
+    quizScore,
+    reviewOrder: reviewOrder.map(artwork => artwork.number),
+    reviewIndex
+};
 
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
 }
@@ -100,6 +102,31 @@ function restoreProgress() {
 
             return true;
         }
+
+        if (saved.mode === "review") {
+    const restoredOrder = saved.reviewOrder.map(
+        number => artworkMap.get(number)
+    );
+
+    if (
+        restoredOrder.length !== artworks.length ||
+        restoredOrder.some(artwork => !artwork)
+    ) {
+        return false;
+    }
+
+    reviewOrder = restoredOrder;
+
+    reviewIndex = Math.min(
+        Math.max(0, saved.reviewIndex || 0),
+        reviewOrder.length - 1
+    );
+
+    showScreen("review");
+    showReviewQuestion();
+
+    return true;
+}
 
         return false;
 
@@ -196,6 +223,210 @@ async function loadArtworks() {
         }
     }
 }
+
+// ==========================
+// REVIEW — ФОРМИРОВАНИЕ ОТВЕТА
+// ==========================
+
+function formatReviewAnswer(artwork) {
+    return [
+        artwork.author,
+        artwork.title,
+        artwork.style,
+        artwork.period
+    ]
+        .filter(value => value && value.trim() !== "")
+        .join(", ");
+}
+
+// REVIEW — ЧИСЛОВОЙ НОМЕР
+
+function getReviewNumber(artwork) {
+    return parseInt(artwork.number, 10);
+}
+
+// REVIEW — ГЕНЕРАЦИЯ ВАРИАНТОВ
+
+function generateReviewOptions(correctArtwork) {
+    const currentNumber = getReviewNumber(correctArtwork);
+    const correctAuthor = (correctArtwork.author || "").trim().toLowerCase();
+
+    let wrongAnswers = [];
+
+    // Постепенно расширяем диапазон поиска
+    for (let range = 15; range <= 305; range += 5) {
+        const candidates = artworks.filter(artwork => {
+            const number = getReviewNumber(artwork);
+            const author = (artwork.author || "").trim().toLowerCase();
+
+            return (
+                artwork !== correctArtwork &&
+                author !== "" &&
+                author !== correctAuthor &&
+                Math.abs(number - currentNumber) >= 4 &&
+                Math.abs(number - currentNumber) <= range
+            );
+        });
+
+        // Сортируем по близости к текущему произведению
+        candidates.sort((a, b) =>
+            Math.abs(getReviewNumber(a) - currentNumber) -
+            Math.abs(getReviewNumber(b) - currentNumber)
+        );
+
+        // Выбираем трёх ближайших авторов без повторений
+        const usedAuthors = new Set(
+            correctAuthor ? [correctAuthor] : []
+        );
+
+        wrongAnswers = [];
+
+        for (const artwork of candidates) {
+            const author = artwork.author.trim().toLowerCase();
+
+            if (usedAuthors.has(author)) continue;
+
+            usedAuthors.add(author);
+            wrongAnswers.push(artwork);
+
+            if (wrongAnswers.length === 3) break;
+        }
+
+        if (wrongAnswers.length === 3) break;
+    }
+
+    if (wrongAnswers.length < 3) {
+        throw new Error(
+            `Недостаточно разных авторов для произведения №${currentNumber}`
+        );
+    }
+
+    // Формируем четыре варианта
+    const options = [
+        correctArtwork,
+        ...wrongAnswers
+    ].map(artwork => ({
+        artwork,
+        answer: formatReviewAnswer(artwork),
+        isCorrect: artwork === correctArtwork
+    }));
+
+    // Перемешиваем варианты
+    for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+    }
+
+    return options;
+}
+
+// ==========================
+// REVIEW — ПЕРВЫЙ ВОПРОС
+// ==========================
+
+let reviewOrder = [];
+let reviewIndex = 0;
+let reviewAnswered = false;
+
+function startReview() {
+    currentMode = "review";
+    // Перемешиваем весь каталог
+    reviewOrder = [...artworks];
+
+    for (let i = reviewOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [reviewOrder[i], reviewOrder[j]] =
+            [reviewOrder[j], reviewOrder[i]];
+    }
+
+    reviewIndex = 0;
+    showReviewQuestion();
+    showScreen("review");
+}
+
+function showReviewQuestion() {
+    const artwork = reviewOrder[reviewIndex];
+
+    reviewAnswered = false;
+
+    // Изображение
+    const image = $("reviewImage");
+    image.src = artwork.image;
+    image.alt = formatReviewAnswer(artwork);
+
+    // Прогресс
+    $("reviewCounter").textContent =
+        `${reviewIndex + 1} / ${reviewOrder.length}`;
+
+    $("reviewProgressBar").style.width =
+        `${((reviewIndex + 1) / reviewOrder.length) * 100}%`;
+
+    // Кнопки
+    $("reviewPrev").disabled = reviewIndex === 0;
+    $("reviewNext").disabled = true;
+
+    // Генерируем варианты
+    const options = generateReviewOptions(artwork);
+    const container = $("reviewOptions");
+
+    container.replaceChildren();
+
+    options.forEach(option => {
+        const button = document.createElement("button");
+
+        button.className = "review-option";
+        button.type = "button";
+        button.textContent = option.answer;
+
+        button.addEventListener("click", () => {
+            if (reviewAnswered && option.isCorrect) return;
+
+                        if (option.isCorrect) {
+                button.classList.add("correct");
+                reviewAnswered = true;
+
+                container.querySelectorAll("button").forEach(
+                    answerButton => answerButton.disabled = true
+                );
+
+                $("reviewNext").disabled = false;
+                saveProgress();
+            } else {
+                button.classList.add("wrong");
+                $("reviewNext").disabled = false;
+                saveProgress();
+            }
+        });
+
+        container.append(button);
+    });
+
+    saveProgress();
+}
+
+// ==========================
+// REVIEW — НАВИГАЦИЯ
+// ==========================
+
+function nextReviewQuestion() {
+    if (reviewIndex < reviewOrder.length - 1) {
+        reviewIndex++;
+        showReviewQuestion();
+    } else {
+        // Временное завершение сессии
+        showScreen("home");
+    }
+}
+
+function prevReviewQuestion() {
+    if (reviewIndex > 0) {
+        reviewIndex--;
+        showReviewQuestion();
+    }
+}
+
+$("reviewNext").addEventListener("click", nextReviewQuestion);
+$("reviewPrev").addEventListener("click", prevReviewQuestion);
 
 const EXAM_DATETIME = "2026-12-23T09:00:00+03:00";
 const EXAM_HOURS_THRESHOLD = 48;
@@ -637,9 +868,7 @@ $("backToWelcome").addEventListener("click", () => {
 $("studyButton").addEventListener("click", startStudy);
 $("quizButton").addEventListener("click", startQuiz);
 
-$("reviewButton").addEventListener("click", () => {
-    showScreen("review");
-});
+$("reviewButton").addEventListener("click", startReview);
 
 $("nextArtwork").addEventListener("click", nextArtwork);
 $("prevArtwork").addEventListener("click", prevArtwork);
