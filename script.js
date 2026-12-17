@@ -8,7 +8,8 @@ const screens = {
     home: $("homeScreen"),
     study: $("studyScreen"),
     quiz: $("quizScreen"),
-    result: $("resultScreen")
+    result: $("resultScreen"),
+    review: $("reviewScreen")
 };
 
 const QUIZ_LENGTH = 10;
@@ -634,8 +635,11 @@ $("backToWelcome").addEventListener("click", () => {
 });
 
 $("studyButton").addEventListener("click", startStudy);
-
 $("quizButton").addEventListener("click", startQuiz);
+
+$("reviewButton").addEventListener("click", () => {
+    showScreen("review");
+});
 
 $("nextArtwork").addEventListener("click", nextArtwork);
 $("prevArtwork").addEventListener("click", prevArtwork);
