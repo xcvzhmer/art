@@ -518,6 +518,10 @@ function nextReviewQuestion() {
         showReviewQuestion();
     } else {
         document.getElementById("reviewCard").hidden = true;
+
+        document.getElementById("reviewCompleteCount").textContent =
+            `${learnedArtworks.length} / ${artworks.length}`;
+
         document.getElementById("reviewComplete").hidden = false;
     }
 }
@@ -562,6 +566,10 @@ reviewSettingsButton.addEventListener("click", () => {
 // ==========================
 // СТАТИСТИКА
 // ==========================
+
+// ВРЕМЕННЫЙ СБРОС МОЕЙ СТАТИСТИКИ
+localStorage.removeItem("artLearnedArtworks");
+localStorage.removeItem("artTodayLearned");
 
 function getMoscowDate() {
     const parts = new Intl.DateTimeFormat("en-CA", {
