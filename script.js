@@ -648,6 +648,10 @@ $("retryQuiz").addEventListener("click", startQuiz);
 document.querySelectorAll("[data-back]").forEach(button => {
     button.addEventListener("click", () => {
         showScreen("home");
+
+        $("welcomeView").hidden = true;
+        $("modeBackView").hidden = false;
+        $("modeView").hidden = false;
     });
 });
 
