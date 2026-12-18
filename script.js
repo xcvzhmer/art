@@ -773,8 +773,15 @@ function showArtwork() {
     flip.classList.remove("flipped");
     void flip.offsetWidth;
 
-    $("studyCounter").textContent =
-        `${currentArtworkIndex + 1} / ${artworks.length}`;
+    createProgressCounter(
+    $("studyCounter"),
+    currentArtworkIndex + 1,
+    artworks.length,
+    page => {
+        currentArtworkIndex = page - 1;
+        showArtwork();
+    }
+);
 
     $("studyProgressBar").style.width =
     `${((currentArtworkIndex + 1) / studyOrder.length) * 100}%`;
@@ -914,8 +921,15 @@ function showQuestion() {
 
     $("prevQuestion").disabled = currentQuestionIndex === 0;
 
-    $("questionCounter").textContent =
-        `${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+    createProgressCounter(
+    $("questionCounter"),
+    currentQuestionIndex + 1,
+    quizQuestions.length,
+    page => {
+        currentQuestionIndex = page - 1;
+        showQuestion();
+    }
+);
 
     $("progressBar").style.width =
     `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
@@ -1087,6 +1101,55 @@ document.querySelectorAll("[data-back]").forEach(button => {
 $("artworkFlip").addEventListener("click", () => {
     $("artworkFlip").classList.toggle("flipped");
 });
+
+function createProgressCounter(element, current, total, onJump) {
+    element.replaceChildren();
+
+    const wrapper = document.createElement("span");
+    wrapper.className = "progress-counter";
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.inputMode = "numeric";
+    input.min = 1;
+    input.max = total;
+    input.value = current;
+    input.setAttribute("aria-label", "Номер");
+
+    const suffix = document.createElement("span");
+suffix.className = "progress-counter-total";
+suffix.textContent = `/ ${total}`;
+
+    function applyValue() {
+        const value = Number(input.value);
+
+        if (
+            Number.isInteger(value) &&
+            value >= 1 &&
+            value <= total
+        ) {
+            if (value !== current) {
+                onJump(value);
+            }
+        } else {
+            input.value = current;
+        }
+    }
+
+    // Подтверждение при потере фокуса
+    input.addEventListener("blur", applyValue);
+
+    // Enter тоже закрывает клавиатуру и запускает blur
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            input.blur();
+        }
+    });
+
+    wrapper.append(input, suffix);
+    element.appendChild(wrapper);
+}
 
 // ==========================
 // ЗАПУСК
