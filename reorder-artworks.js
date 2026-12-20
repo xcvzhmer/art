@@ -4,11 +4,15 @@ const fs = require("fs");
 const file = "data/artworks.json";
 const backup = `${file}.backup`;
 
-// true — только проверка, без записи в файл.
-// false — применить изменения и создать резервную копию.
+// true — только проверка, без записи.
+// false — применить изменения.
 const DRY_RUN = false;
 
-// ОКОНЧАТЕЛЬНЫЙ СПИСОК ПОДСКАЗОК
+// Диапазон JSON-карточек для перестановки свойств.
+const FIRST_NUMBER = 104;
+const LAST_NUMBER = 196;
+
+// СПИСОК ПОДСКАЗОК
 const hints = `
 108. молодой красивый (в прайме)
 109. молодой красивый автор + женщина
@@ -106,7 +110,7 @@ const hints = `
 
 const NUMBER_OFFSET = 4;
 
-// Разбираем весь список, включая прочерки.
+// Разбор списка подсказок.
 function parseHints(text) {
     const result = new Map();
 
@@ -132,23 +136,33 @@ function parseHints(text) {
     return result;
 }
 
-// Перемещаем свойство hint сразу после style.
+// Перемещаем hint непосредственно перед style.
 function reorderHint(item) {
     const entries = Object.entries(item);
-    const hintEntry = entries.find(([key]) => key === "hint");
 
-    if (!hintEntry) {
-        throw new Error(`У карточки ${item.number} нет свойства hint`);
+    const hintEntry = entries.find(([key]) => key === "hint");
+    const styleEntry = entries.find(([key]) => key === "style");
+
+    if (!hintEntry || !styleEntry) {
+        throw new Error(
+            `Карточка ${item.number}: отсутствует hint или style`
+        );
     }
 
-    const remaining = entries.filter(([key]) => key !== "hint");
-    const styleIndex = remaining.findIndex(([key]) => key === "style");
+    const remaining = entries.filter(
+        ([key]) => key !== "hint" && key !== "style"
+    );
 
-    const targetIndex = styleIndex !== -1
-        ? styleIndex + 1
-        : remaining.length;
+    const originalHintIndex = entries.findIndex(
+        ([key]) => key === "hint"
+    );
 
-    remaining.splice(targetIndex, 0, hintEntry);
+    const targetIndex = entries
+        .slice(0, originalHintIndex)
+        .filter(([key]) => key !== "hint" && key !== "style")
+        .length;
+
+    remaining.splice(targetIndex, 0, hintEntry, styleEntry);
 
     return Object.fromEntries(remaining);
 }
@@ -164,12 +178,12 @@ function main() {
     const hintsMap = parseHints(hints);
     const numbers = data.map(item => String(item.number));
 
-    // Проверяем уникальность номеров карточек.
+    // Проверяем уникальность номеров.
     if (new Set(numbers).size !== numbers.length) {
         throw new Error("В JSON обнаружены повторяющиеся номера карточек");
     }
 
-    // Проверяем, что список содержит все номера от 108 до 200.
+    // Проверяем полноту списка подсказок.
     if (hintsMap.size !== 93) {
         throw new Error(
             `В списке должно быть 93 номера, найдено: ${hintsMap.size}`
@@ -180,15 +194,13 @@ function main() {
         const jsonNumber = String(displayNumber - NUMBER_OFFSET);
 
         if (!hintsMap.has(jsonNumber)) {
-            throw new Error(
-                `В списке отсутствует номер ${displayNumber}`
-            );
+            throw new Error(`В списке отсутствует номер ${displayNumber}`);
         }
     }
 
-    // Проверяем наличие каждой карточки, включая прочерки.
-    const missing = [...hintsMap.keys()].filter(number =>
-        !numbers.includes(number)
+    // Проверяем наличие карточек для всех подсказок.
+    const missing = [...hintsMap.keys()].filter(
+        number => !numbers.includes(number)
     );
 
     if (missing.length) {
@@ -201,26 +213,39 @@ function main() {
         data.map(item => [String(item.number), item])
     );
 
-    // Формируем будущий JSON.
+    // Формируем результат.
     const updated = data.map(item => {
         const number = String(item.number);
         const entry = hintsMap.get(number);
 
-        if (!entry || entry.preserve) {
-            return item;
+        let result = item;
+
+        // Обновляем hint, если в списке нет прочерка.
+        if (entry && !entry.preserve) {
+            result = {
+                ...result,
+                hint: entry.hint
+            };
         }
 
-        return reorderHint({
-            ...item,
-            hint: entry.hint
-        });
+        // Переставляем свойства только в диапазоне 104–196.
+        // Сравнение точное: буквенные номера сюда не попадут.
+        if (
+            /^\d+$/.test(number) &&
+            Number(number) >= FIRST_NUMBER &&
+            Number(number) <= LAST_NUMBER
+        ) {
+            result = reorderHint(result);
+        }
+
+        return result;
     });
 
     const updatedByNumber = new Map(
         updated.map(item => [String(item.number), item])
     );
 
-    // ПРОВЕРКА ФАКТИЧЕСКОГО РЕЗУЛЬТАТА
+    // ПРОВЕРКА ПОДСКАЗОК
     console.log("\n========== ПРОВЕРКА ПОДСКАЗОК ==========\n");
 
     let newHintCount = 0;
@@ -243,7 +268,6 @@ function main() {
                 `Список ${entry.displayNumber} → JSON ${jsonNumber}:`,
                 `ПРОЧЕРК — сохранено: ${JSON.stringify(result.hint)}`
             );
-
         } else {
             if (result.hint !== entry.hint) {
                 throw new Error(
@@ -260,32 +284,74 @@ function main() {
         }
     }
 
+    // ПРОВЕРКА ПОРЯДКА ТОЛЬКО ДЛЯ JSON 104–196
+    let reorderedCount = 0;
+
+    for (const item of updated) {
+        const number = String(item.number);
+
+        // Строго ограничиваем проверку целыми номерами диапазона.
+        if (!/^\d+$/.test(number)) continue;
+
+        const numericNumber = Number(number);
+
+        if (
+            numericNumber < FIRST_NUMBER ||
+            numericNumber > LAST_NUMBER
+        ) {
+            continue;
+        }
+
+        const keys = Object.keys(item);
+        const hintIndex = keys.indexOf("hint");
+        const styleIndex = keys.indexOf("style");
+
+        if (
+            hintIndex === -1 ||
+            styleIndex === -1 ||
+            hintIndex >= styleIndex
+        ) {
+            throw new Error(
+                `Карточка ${number}: неправильный порядок hint/style`
+            );
+        }
+
+        reorderedCount++;
+    }
+
+    if (reorderedCount !== LAST_NUMBER - FIRST_NUMBER + 1) {
+        throw new Error(
+            `Ожидалось 93 карточки для перестановки, найдено: ${reorderedCount}`
+        );
+    }
+
     console.log("\n========== ИТОГ ==========");
     console.log("Всего карточек в JSON:", updated.length);
     console.log("Всего номеров в списке:", hintsMap.size);
     console.log("Новых подсказок:", newHintCount);
     console.log("Прочерков (сохранено старых):", preservedCount);
+    console.log(
+        `Порядок hint → style в JSON ${FIRST_NUMBER}–${LAST_NUMBER}:`,
+        `${reorderedCount} карточек — УСПЕШНО`
+    );
     console.log("Проверка соответствия: УСПЕШНО");
 
-    // В режиме проверки файл не изменяется.
+    // DRY RUN — ничего не записываем.
     if (DRY_RUN) {
         console.log("\nDRY RUN: файл НЕ изменён.");
         return;
     }
 
-    // Запись с резервной копией.
-    if (fs.existsSync(backup)) {
-        throw new Error(
-            `Резервная копия уже существует: ${backup}`
-        );
-    }
-
+    // Создаём резервную копию.
     const output = JSON.stringify(updated, null, 2) + "\n";
 
+if (!fs.existsSync(backup)) {
     fs.copyFileSync(file, backup);
-    fs.writeFileSync(file, output);
+}
 
-    console.log("\nГотово! Подсказки записаны.");
+fs.writeFileSync(file, output);
+
+    console.log("\nГотово! Подсказки и порядок свойств обновлены.");
     console.log("Резервная копия:", backup);
 }
 
